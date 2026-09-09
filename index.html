@@ -1,0 +1,733 @@
+<title>胸壁症候群ガイド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#F3F6F4;
+  --surface:#FFFFFF;
+  --surface-2:#EAF0EC;
+  --ink:#1E2E29;
+  --ink-soft:#4C625B;
+  --ink-faint:#7C9089;
+  --accent:#2B6E5F;
+  --accent-strong:#1D5647;
+  --accent-warm:#D9642F;
+  --alert-bg:#FDEDE7;
+  --alert-border:#D9603C;
+  --alert-ink:#7A2E14;
+  --line:#D9E3DE;
+  --shadow:0 1px 2px rgba(30,46,41,.08),0 8px 24px -12px rgba(30,46,41,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1D19;
+    --surface:#15241F;
+    --surface-2:#1B2E27;
+    --ink:#EAF3EF;
+    --ink-soft:#AFC4BC;
+    --ink-faint:#7E9690;
+    --accent:#6BD3B3;
+    --accent-strong:#8FE3C6;
+    --accent-warm:#FF9A66;
+    --alert-bg:#3A2018;
+    --alert-border:#FF8A5B;
+    --alert-ink:#FFD9C2;
+    --line:#274238;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1D19;
+  --surface:#15241F;
+  --surface-2:#1B2E27;
+  --ink:#EAF3EF;
+  --ink-soft:#AFC4BC;
+  --ink-faint:#7E9690;
+  --accent:#6BD3B3;
+  --accent-strong:#8FE3C6;
+  --accent-warm:#FF9A66;
+  --alert-bg:#3A2018;
+  --alert-border:#FF8A5B;
+  --alert-ink:#FFD9C2;
+  --line:#274238;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+}
+
+*{box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.serif{
+  font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  font-weight:600;
+  text-wrap:balance;
+  color:var(--ink);
+}
+p{text-wrap:pretty;}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+.narrow{max-width:680px;}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 40px;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.78rem;letter-spacing:.12em;color:var(--accent-strong);
+  font-weight:700;margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:20px;height:1px;background:var(--accent);}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;}
+h1.hero-title{font-size:clamp(1.7rem,4.4vw,2.5rem);line-height:1.5;margin:0 0 22px;}
+h1.hero-title em{
+  font-style:normal;color:var(--accent-strong);
+  background:linear-gradient(transparent 62%, var(--surface-2) 62%);
+}
+.hero-lead{font-size:1.02rem;color:var(--ink-soft);margin:0;max-width:52ch;}
+.hero-fig{display:flex;justify-content:center;}
+.hero-fig svg{width:100%;max-width:280px;height:auto;}
+.label-dot text{font-size:11px;fill:var(--ink-soft);font-family:"Zen Kaku Gothic New",sans-serif;}
+
+@media (max-width:760px){
+  .hero-grid{grid-template-columns:1fr;gap:28px;}
+  .hero-fig{order:-1;max-width:220px;margin:0 auto;}
+  .hero{padding:44px 0 28px;}
+}
+
+/* ---------- Safety box ---------- */
+.alert{
+  background:var(--alert-bg);
+  border:1px solid var(--alert-border);
+  border-radius:14px;
+  padding:26px 28px;
+  margin:28px 0 56px;
+}
+.alert h2{
+  font-family:"Zen Kaku Gothic New",sans-serif;
+  font-size:1.05rem;font-weight:900;color:var(--alert-ink);
+  margin:0 0 12px;display:flex;align-items:center;gap:10px;
+}
+.alert h2 .mark{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--alert-border);color:var(--surface);
+  font-size:.85rem;flex:none;
+}
+.alert ul{margin:0 0 14px;padding-left:1.3em;color:var(--alert-ink);}
+.alert li{margin-bottom:5px;}
+.alert p.foot{margin:0;font-weight:700;color:var(--alert-ink);}
+
+/* ---------- Section shell ---------- */
+section{padding:20px 0;}
+.section-head{margin-bottom:28px;}
+.section-head .eyebrow{margin-bottom:10px;}
+h2.section-title{font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 12px;}
+.section-head p{color:var(--ink-soft);margin:0;max-width:60ch;}
+
+/* ---------- Fact cards ---------- */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;}
+.fact-card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:14px;padding:22px;box-shadow:var(--shadow);
+}
+.fact-card .num{
+  font-family:"Zen Old Mincho",serif;font-size:1.6rem;color:var(--accent);
+  display:block;margin-bottom:10px;
+}
+.fact-card h3{font-size:1rem;margin:0 0 8px;}
+.fact-card p{font-size:.92rem;color:var(--ink-soft);margin:0;}
+@media (max-width:760px){.facts{grid-template-columns:1fr;}}
+
+/* ---------- Empathy list ---------- */
+.empathy{
+  background:var(--surface-2);border-radius:16px;padding:28px 30px;margin-top:24px;
+}
+.empathy ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px;}
+.empathy li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-soft);}
+.empathy li::before{content:"✓";color:var(--accent);font-weight:700;flex:none;margin-top:1px;}
+.empathy .answer{margin:0;font-weight:700;color:var(--accent-strong);}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 20px;}
+.tab-btn{
+  font-family:"Zen Kaku Gothic New",sans-serif;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);
+  padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:700;
+  cursor:pointer;transition:.15s ease;
+}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent-strong);}
+.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.tab-btn:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{
+  outline:2px solid var(--accent-warm);outline-offset:2px;
+}
+
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+.cond-list{display:grid;gap:12px;}
+.cond{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;
+}
+.cond summary{
+  cursor:pointer;list-style:none;padding:16px 20px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font-weight:700;font-size:.98rem;
+}
+.cond summary::-webkit-details-marker{display:none;}
+.cond summary .sub{
+  font-weight:400;font-size:.8rem;color:var(--ink-faint);
+  display:block;margin-top:3px;
+}
+.cond summary .chev{
+  flex:none;width:20px;height:20px;color:var(--accent);
+  transition:transform .18s ease;
+}
+.cond[open] summary .chev{transform:rotate(45deg);}
+.cond .body{padding:0 20px 20px;color:var(--ink-soft);font-size:.94rem;}
+.cond .body p{margin:0 0 8px;}
+.cond .body .tip{
+  margin-top:10px;padding:10px 14px;border-radius:10px;
+  background:var(--surface-2);color:var(--ink);font-size:.86rem;
+}
+
+/* ---------- Caution callout ---------- */
+.caution{
+  border:1px dashed var(--accent-warm);border-radius:14px;
+  padding:24px 26px;margin-top:36px;background:var(--surface);
+}
+.caution h3{margin:0 0 10px;font-size:1.05rem;color:var(--accent-warm);}
+.caution p{margin:0;color:var(--ink-soft);font-size:.94rem;}
+
+/* ---------- Next step ---------- */
+.steps{display:grid;gap:14px;margin-top:26px;}
+.step{
+  display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+}
+.step .n{
+  font-family:"Zen Old Mincho",serif;color:var(--accent);font-size:1.3rem;
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.step h3{margin:0 0 4px;font-size:.98rem;}
+.step p{margin:0;color:var(--ink-soft);font-size:.9rem;}
+.cta-line{
+  margin-top:28px;padding:22px 26px;border-radius:14px;
+  background:var(--accent);color:#fff;font-weight:700;font-size:1.02rem;
+  text-align:center;
+}
+
+footer{
+  margin-top:60px;padding:30px 0 50px;border-top:1px solid var(--line);
+}
+footer p{font-size:.8rem;color:var(--ink-faint);margin:0 0 6px;}
+
+/* ---------- Mode switch ---------- */
+.mode-switch{
+  position:sticky;top:0;z-index:50;
+  display:flex;justify-content:center;gap:6px;
+  padding:10px 16px;background:var(--surface);
+  border-bottom:1px solid var(--line);
+}
+.mode-btn{
+  font-family:"Zen Kaku Gothic New",sans-serif;
+  background:transparent;border:1px solid var(--line);color:var(--ink-soft);
+  padding:8px 20px;border-radius:999px;font-size:.85rem;font-weight:700;
+  cursor:pointer;transition:.15s ease;
+}
+.mode-btn:hover{border-color:var(--accent);color:var(--accent-strong);}
+.mode-btn.active{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff;}
+.view{display:none;}
+.view.active{display:block;}
+
+/* ---------- Clinical pearl / reference table (professional view) ---------- */
+.pearl{
+  background:var(--surface-2);border-left:4px solid var(--accent-warm);
+  border-radius:0 12px 12px 0;padding:20px 24px;margin:20px 0;
+}
+.pearl.key{border-left-color:var(--accent);}
+.pearl h3{margin:0 0 8px;font-size:1rem;color:var(--accent-warm);
+  font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;}
+.pearl.key h3{color:var(--accent-strong);}
+.pearl p{margin:0;color:var(--ink-soft);font-size:.92rem;}
+.pearl .stat{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink);}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;}
+table.ref{width:100%;border-collapse:collapse;font-size:.86rem;min-width:760px;}
+table.ref td:last-child{color:var(--ink-soft);}
+table.ref th{
+  text-align:left;background:var(--surface-2);color:var(--ink-soft);
+  font-weight:700;font-size:.76rem;letter-spacing:.03em;
+  padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+table.ref td{padding:12px 14px;border-bottom:1px solid var(--line);color:var(--ink);vertical-align:top;}
+table.ref tbody tr:last-child td{border-bottom:none;}
+table.ref td.name{font-weight:700;white-space:nowrap;}
+table.ref tbody tr:hover{background:var(--surface-2);}
+
+.checklist{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;}
+.checklist li{
+  display:flex;gap:10px;padding:12px 16px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;font-size:.9rem;color:var(--ink-soft);
+}
+.checklist li::before{content:"□";color:var(--accent);flex:none;font-weight:700;}
+</style>
+
+<div class="mode-switch" role="tablist" aria-label="表示モード">
+  <button class="mode-btn active" data-mode="patient">患者さん向け</button>
+  <button class="mode-btn" data-mode="pro">医療従事者向け</button>
+</div>
+
+<div id="view-patient" class="view active">
+
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">胸痛・胸壁症候群ガイド</span>
+      <h1 class="hero-title">心臓の検査は「異常なし」。<br>それでも痛むのは、<em>胸の壁</em>のせいかもしれません。</h1>
+      <p class="hero-lead">クリニックを受診する胸の痛みのうち、実はいちばん多い原因は心臓ではなく、骨・軟骨・筋肉・神経といった「胸の壁」そのものです。多くは命に関わらない良性の痛み。まずは正体を知ることから、不安をほどいていきましょう。</p>
+    </div>
+    <div class="hero-fig">
+      <svg viewBox="0 0 260 320" role="img" aria-label="胸部のイラストと痛みが出やすい場所">
+        <path d="M130 18 C70 18 42 62 42 118 L42 230 C42 274 82 302 130 302 C178 302 218 274 218 230 L218 118 C218 62 190 18 130 18 Z"
+          fill="none" stroke="var(--ink-faint)" stroke-width="2"/>
+        <line x1="130" y1="40" x2="130" y2="200" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M84 70 Q130 92 176 70" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <path d="M78 104 Q130 128 182 104" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <path d="M74 140 Q130 166 186 140" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <path d="M74 176 Q130 200 186 176" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <circle cx="130" cy="60" r="6" fill="var(--accent-warm)"/>
+        <circle cx="93" cy="112" r="6" fill="var(--accent-warm)"/>
+        <circle cx="167" cy="150" r="6" fill="var(--accent-warm)"/>
+        <circle cx="130" cy="205" r="6" fill="var(--accent-warm)"/>
+        <g class="label-dot"><text x="140" y="64">胸骨</text></g>
+        <g class="label-dot"><text x="10" y="116">肋軟骨</text></g>
+        <g class="label-dot"><text x="177" y="154">肋間神経</text></g>
+        <g class="label-dot"><text x="140" y="220">剣状突起</text></g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="alert">
+    <h2><span class="mark">!</span>本文の前に確認してください</h2>
+    <ul>
+      <li>締めつけられる・押しつぶされるような強い痛みが5分以上続く</li>
+      <li>冷や汗、吐き気、動悸を伴う</li>
+      <li>痛みが顎・肩・左腕へ広がっていく</li>
+      <li>急な息苦しさ、意識が遠のく感じがある</li>
+      <li>今まで経験したことのない、突然の激しい痛み(特に背中に抜けるような痛み)</li>
+    </ul>
+    <p class="foot">ひとつでも当てはまる場合は、このページを読むよりも先に救急要請(119番)または救急受診をしてください。</p>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <section id="empathy">
+    <div class="section-head">
+      <span class="eyebrow">こんな経験、ありませんか</span>
+      <h2 class="section-title">「異常なし」と言われても、まだ不安が残る</h2>
+    </div>
+    <div class="empathy">
+      <ul>
+        <li>押すと決まって痛い場所がある</li>
+        <li>深呼吸をしたり、体をひねると痛みが強くなる</li>
+        <li>心電図も血液検査も「異常なし」。なのに痛みは続いている</li>
+        <li>また痛みが出たらどうしようと、心のどこかで身構えてしまう</li>
+      </ul>
+      <p class="answer">それ、心臓ではなく「胸の壁」が原因の、よくある良性の痛みかもしれません。</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-head" style="margin-top:12px;">
+      <span class="eyebrow">胸壁症候群とは</span>
+      <h2 class="section-title">知っておきたい3つの事実</h2>
+      <p>「胸壁症候群」は、胸の骨・軟骨・筋肉・神経・皮膚など、胸の壁そのものから来る痛みの総称です。特別な病名ではなく、日常的にとてもよくある状態です。</p>
+    </div>
+    <div class="facts">
+      <div class="fact-card">
+        <span class="num">01</span>
+        <h3>いちばんよくある原因</h3>
+        <p>クリニックを受診する胸痛の中で、実は心臓・食道・肺の病気より、胸の壁そのものが原因であることのほうが多いとされています。</p>
+      </div>
+      <div class="fact-card">
+        <span class="num">02</span>
+        <h3>ほとんどが良性</h3>
+        <p>多くは自然に軽くなっていく、命に関わらない痛みです。原因がわかれば、それだけで気持ちがぐっと軽くなります。</p>
+      </div>
+      <div class="fact-card">
+        <span class="num">03</span>
+        <h3>対処ができる</h3>
+        <p>どのタイプの痛みかが分かれば、姿勢の工夫や受診のタイミングなど、自分にできることが見えてきます。</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section id="types" class="tab-scope">
+    <div class="section-head">
+      <span class="eyebrow">タイプ別に見てみる</span>
+      <h2 class="section-title">その痛み、どこから来ていますか？</h2>
+      <p>気になるものをタップすると、詳しい説明が開きます。あてはまるものがあっても、自己判断だけで済ませず、続く場合や心配な場合は医療機関に相談してください。</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="痛みの種類">
+      <button class="tab-btn active" data-tab="bone">骨・軟骨</button>
+      <button class="tab-btn" data-tab="nerve">神経</button>
+      <button class="tab-btn" data-tab="muscle">筋肉</button>
+      <button class="tab-btn" data-tab="skin">皮膚・血管</button>
+      <button class="tab-btn" data-tab="abdomen">おなか(腹壁)</button>
+    </div>
+
+    <div class="tab-panel active" id="panel-bone">
+      <div class="cond-list">
+        <details class="cond">
+          <summary><span>胸の骨(胸骨)を押すと痛い<span class="sub">胸骨筋症候群・非外傷性骨折など</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body">
+            <p>胸の中央の骨(胸骨)は、すねよりも痛みを感じやすい場所。押すと痛いこと自体は、健康な人にもよく起こります。筋肉のこわばりが原因の「胸骨筋症候群」なら自然に軽快します。</p>
+            <div class="tip">目立った外傷がないのに痛みが続く場合は、背骨の骨折が関係していることもあります。長引くときは念のため受診を。</div>
+          </div>
+        </details>
+        <details class="cond">
+          <summary><span>みぞおちの少し上が痛い<span class="sub">剣状突起痛</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>みぞおちの上にある小さな骨、剣状突起の痛みです。妊娠中や体重の変化、重い荷物を持つ仕事など、おなかに力がかかる状況で骨が前に出っ張り、痛むことがあります。</p></div>
+        </details>
+        <details class="cond">
+          <summary><span>鎖骨のつけ根が痛い<span class="sub">胸鎖関節痛</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body">
+            <p>鎖骨と胸骨の継ぎ目の関節痛です。多くは心配いりませんが、にきびのような皮膚の吹き出物や手のひら・足の裏の膿疱があわせて出ている場合は、全身性の疾患(SAPHO症候群)のサインのことがあります。</p>
+            <div class="tip">皮膚の変化に心当たりがあれば、そのことも医師に伝えてみてください。</div>
+          </div>
+        </details>
+        <details class="cond">
+          <summary><span>肋骨と軟骨のつなぎ目が痛い<span class="sub">肋軟骨炎・ティーチェ症候群</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>肋骨と軟骨のつなぎ目、特に上のほうの肋骨に多い痛みです。腫れを伴う場合は「ティーチェ症候群」と呼ばれ、良性ですが念のため経過を見てもらうと安心です。</p></div>
+        </details>
+        <details class="cond">
+          <summary><span>せきやゴルフのあと肋骨が痛い<span class="sub">肋骨骨折</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>強いせき込みや、ゴルフのスイングのような繰り返し動作でも肋骨は折れることがあります。レントゲンには映りにくいため、超音波検査のほうが見つけやすいこともあります。</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-nerve">
+      <div class="cond-list">
+        <details class="cond">
+          <summary><span>原因不明のピリッとした痛み<span class="sub">肋間神経痛(要注意サイン)</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body">
+            <p>「肋間神経痛」は原因不明として片付けられがちですが、実際には帯状疱疹や背骨の炎症、肋骨のずれなど、背景にきっかけがあることがほとんどです。</p>
+            <div class="tip">軽くこすっただけで痛む、体の両側に同時に出る、といった場合は特に、原因を調べてもらうのがおすすめです。</div>
+          </div>
+        </details>
+        <details class="cond">
+          <summary><span>皮膚に発疹が出てきた<span class="sub">帯状疱疹</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>痛みが発疹より数日先に出ることもあります。体の片側だけに帯状に出るのが特徴です。早めの受診で治療の選択肢が広がります。</p></div>
+        </details>
+        <details class="cond">
+          <summary><span>前かがみで痛み、反ると楽になる<span class="sub">スリッピングリブ症候群</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>下のほうの肋骨が上の肋骨の下にすべり込み、神経を刺激することで起こります。姿勢によって痛みが変わるのが手がかりです。骨折による背骨の変形をきっかけに、高齢の方にも増えています。</p></div>
+        </details>
+        <details class="cond">
+          <summary><span>首の痛みと胸の痛みが同時に<span class="sub">頸椎症性神経根症(セルビカルアンジャイナ)</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>心臓の検査では異常が出ないのに、狭心症のような胸の痛みが続くことがあります。首の骨(頸椎)で神経が圧迫され、胸を動かす筋肉に鈍い痛みとして伝わっている可能性があります。肩の痛みを伴うことも多いです。</p></div>
+        </details>
+        <details class="cond">
+          <summary><span>おなかや胸の一点だけ、指で押すとズキッ<span class="sub">ACNES(前皮神経捕捉症候群)とその仲間</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>指1本で押せるくらい狭い範囲に、はっきりとした痛みの点があるのが特徴。おなかの筋肉に力を入れると、かえって痛みが強くなります。検査では異常が出にくく見逃されやすいので、この特徴を知っておくと診察がスムーズです。</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-muscle">
+      <div class="cond-list">
+        <details class="cond">
+          <summary><span>運動した後に胸まわりがこわばる<span class="sub">大胸筋・小胸筋の筋肉痛</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>久しぶりに体を動かしたときの、ごく普通の筋肉痛です。両手を合わせると響く場合は大胸筋、腰に手を当てて押すと響く場合は小胸筋が使われすぎているサインです。</p></div>
+        </details>
+        <details class="cond">
+          <summary><span>一瞬つかまれたように痛み、すぐ消える<span class="sub">プレコーディアルキャッチ症候群</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>30秒〜数分ほどで自然に消える、左胸の鋭い痛みです。特に成長期のお子さんによく見られる、良性の痛みです。肋骨の間の筋肉がつるような現象と考えられています。</p></div>
+        </details>
+        <details class="cond">
+          <summary><span>発熱と、波のような胸の痛み<span class="sub">流行性胸痛症(デビルズグリップ)</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>ウイルス感染によって、胸やおなかの筋肉がけいれんするように痛む病気です。深呼吸で強まりますが、せきでは強まりません。夏場のお子さんに多いものの、大人にもうつることがあります。自然に治ります。</p></div>
+        </details>
+        <details class="cond">
+          <summary><span>持病の治療薬の影響で<span class="sub">筋緊張による痛み</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>パーキンソン病などの治療中は、薬の効き目の波によって筋肉が緊張し続け、胸やおなかの痛みとして出ることがあります。主治医と薬の調整を相談することで和らぐことがあります。</p></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-skin">
+      <div class="cond-list">
+        <details class="cond">
+          <summary><span>軽くつまむと、ひものような芯を感じる<span class="sub">モンドール病</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body">
+            <p>皮膚のすぐ下の血管に起こる炎症です。強く押しても痛くないのに、軽くさすると索状のものが触れるのが特徴。良性で、女性にやや多く見られます。</p>
+            <div class="tip">まれに乳がんが関わっていることがあるため、念のため一度は診察を受けておくと安心です。</div>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-abdomen">
+      <div class="cond-list">
+        <details class="cond">
+          <summary><span>下腹部が痛いのに、実は背骨が原因<span class="sub">脊椎の圧迫骨折</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body">
+            <p>特に高齢の方で、下腹部の痛みとして現れることが多い骨折です。背中の痛みを自覚するのは半分程度しかいないため、見逃されがちです。</p>
+            <div class="tip">「体を動かすと痛みが強くなる」という点が、大事な手がかりになります。</div>
+          </div>
+        </details>
+        <details class="cond">
+          <summary><span>発疹の後、おなかがふくらんできた<span class="sub">帯状疱疹後の疑似ヘルニア</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>帯状疱疹の後、おなかの筋肉の力が一時的に緩み、立ったときだけおなかがふくらんで見えることがあります。数か月かけて自然に戻っていきます。</p></div>
+        </details>
+        <details class="cond">
+          <summary><span>一点だけ押すと激痛、力を入れるともっと痛い<span class="sub">ACNES・ラクネス・ポクネス</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>おなかの神経が筋肉を貫く場所で締めつけられて起こる痛みです。下腹部の右側に多く、虫垂炎と間違われることもあります。検査ではわからないタイプの痛みなので、身体診察がとても大切です。</p></div>
+        </details>
+        <details class="cond">
+          <summary><span>急に硬いしこりが<span class="sub">腹直筋鞘血腫</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="body"><p>血液をさらさらにする薬を使っている方や、激しいせきの後に、おなかの筋肉の中で出血が起こることがあります。正中線を越えず、力を入れても触れ続けられるのが特徴です。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap narrow">
+  <div class="caution">
+    <h3>大切な注意点：「押すと痛い=心臓ではない」とは限りません</h3>
+    <p>胸壁の痛みは非常によくあるものですが、圧痛があるからといって心臓の病気を完全に否定できるわけではありません。特に、押して痛む場所と、もともと感じていた痛みの性質がずれている場合は要注意です。自己判断だけで済ませず、気になる症状は医療者に確認してもらいましょう。</p>
+  </div>
+
+  <section id="nextstep">
+    <div class="section-head" style="margin-top:44px;">
+      <span class="eyebrow">今日からできること</span>
+      <h2 class="section-title">まずは、小さな一歩から</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="n">1</span>
+        <div><h3>指1本で、そっと押してみる</h3><p>痛む場所を軽く押し、いつもの痛みと同じ感覚が再現されるか確かめてみましょう。</p></div>
+      </div>
+      <div class="step">
+        <span class="n">2</span>
+        <div><h3>いつ痛むかをメモしておく</h3><p>体を動かしたとき、深呼吸したとき、咳をしたときなど、痛みが出るタイミングを控えておきます。</p></div>
+      </div>
+      <div class="step">
+        <span class="n">3</span>
+        <div><h3>かかりつけ医に相談する</h3><p>赤信号サインがなければ、メモを持って内科やかかりつけ医へ。「胸壁症候群かもしれない」と伝えると、診察もスムーズになります。</p></div>
+      </div>
+    </div>
+    <div class="cta-line">「あなたは胸壁症候群という、心配のいらない痛みです」— そう言ってもらえるだけで、痛みとの付き合い方はぐっと楽になります。</div>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <p>本ページは一般的な健康情報の提供を目的としたものであり、診断や治療の代わりになるものではありません。症状が続く場合や不安がある場合は、必ず医療機関を受診してください。</p>
+    <p>参考：楽和会まるたま病院 救急総合診療科「胸壁症候群」講義シリーズ、上田剛士『循環器　胸壁症候群を「自信をもって」診療できる身体診察とエビデンス』をもとに構成。</p>
+  </footer>
+</div>
+
+</div><!-- /view-patient -->
+
+<div id="view-pro" class="view">
+
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">胸壁・腹壁症候群 臨床リファレンス</span>
+      <h1 class="hero-title">「心臓じゃない」で終わらせない。<br><em>胸壁症候群</em>を積極的に診断する。</h1>
+      <p class="hero-lead">プライマリケア・救急外来を受診する胸痛の最頻原因は、循環器・呼吸器・消化器疾患ではなく胸壁そのものであることが知られています。除外診断だけで終わらせず、身体診察所見に基づいて積極的に診断名を提示するための鑑別リファレンスです。</p>
+    </div>
+    <div class="hero-fig">
+      <svg viewBox="0 0 260 320" role="img" aria-label="胸部の解剖と診察ポイント">
+        <path d="M130 18 C70 18 42 62 42 118 L42 230 C42 274 82 302 130 302 C178 302 218 274 218 230 L218 118 C218 62 190 18 130 18 Z"
+          fill="none" stroke="var(--ink-faint)" stroke-width="2"/>
+        <line x1="130" y1="40" x2="130" y2="200" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M84 70 Q130 92 176 70" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <path d="M78 104 Q130 128 182 104" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <path d="M74 140 Q130 166 186 140" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <path d="M74 176 Q130 200 186 176" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <circle cx="130" cy="60" r="6" fill="var(--accent-warm)"/>
+        <circle cx="93" cy="112" r="6" fill="var(--accent-warm)"/>
+        <circle cx="167" cy="150" r="6" fill="var(--accent-warm)"/>
+        <circle cx="130" cy="205" r="6" fill="var(--accent-warm)"/>
+        <g class="label-dot"><text x="140" y="64">胸骨</text></g>
+        <g class="label-dot"><text x="10" y="116">肋軟骨接合部</text></g>
+        <g class="label-dot"><text x="177" y="154">肋間神経</text></g>
+        <g class="label-dot"><text x="140" y="220">剣状突起</text></g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="wrap narrow">
+  <div class="pearl">
+    <h3>頻度：プライマリケアで最多、ED統計とは乖離</h3>
+    <p>プライマリケア・療養機関を受診する胸痛の原因として、心臓・食道・呼吸器疾患より胸壁症候群の頻度が高いとする報告がある。救急搬送例に限った論文データでは頻度は低く出るが、実臨床の救急外来では稀ではないとの臨床実感が共有されている。研修医教育がACS・大動脈解離など重篤疾患に偏り、胸壁症候群を学ぶ機会が乏しいことが背景として指摘される。心臓疾患を除外するだけでなく、「胸壁症候群です」という積極的な診断名を患者に提示することが、適切な安心と再発予防につながる。</p>
+  </div>
+
+  <div class="pearl key">
+    <h3>最重要ピットフォール：圧痛はACSの除外根拠にならない</h3>
+    <p>胸壁の圧痛所見単独での急性冠症候群(ACS)除外に対する陽性尤度比(LR+)は<span class="stat">0.3</span>程度と報告されている。検査前確率20%の症例に当てはめても、圧痛陽性のみでは検査後確率が<span class="stat">約7%</span>残存し、安全域とは言い難い。圧痛部位と患者が訴える痛みの性状・部位が一致しているかを必ず確認し、心電図等による評価を経て初めて診断を確定する。</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="ptypes" class="tab-scope">
+    <div class="section-head">
+      <span class="eyebrow">部位・病態別リファレンス</span>
+      <h2 class="section-title">鑑別診断と診察のポイント</h2>
+      <p>カテゴリを選ぶと、各病態の特徴的所見と鑑別のポイントが一覧できます。</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="病態カテゴリ">
+      <button class="tab-btn active" data-tab="p-bone">骨性胸痛</button>
+      <button class="tab-btn" data-tab="p-costal">肋骨・肋軟骨</button>
+      <button class="tab-btn" data-tab="p-nerve">神経因性</button>
+      <button class="tab-btn" data-tab="p-muscle">筋原性</button>
+      <button class="tab-btn" data-tab="p-vasc">血管・皮膚</button>
+      <button class="tab-btn" data-tab="p-abd">腹壁症候群</button>
+    </div>
+
+    <div class="tab-panel active" id="panel-p-bone">
+      <div class="table-wrap"><table class="ref">
+        <thead><tr><th>病態</th><th>診断所見</th><th>鑑別ポイント</th><th>治療・マネジメント</th></tr></thead>
+        <tbody>
+          <tr><td class="name">胸骨筋症候群</td><td>胸骨・胸骨筋の圧痛、両側性放散もあり得る</td><td>筋・筋膜性疼痛症候群。良性で自然軽快</td><td>安心付与+経過説明、NSAIDs頓用。軽快しない場合は再評価</td></tr>
+          <tr><td class="name">非外傷性胸骨骨折</td><td>明らかな外傷なく胸骨圧痛が持続</td><td>胸椎圧迫骨折に伴う胸骨の前方屈曲を考慮し画像評価</td><td>CT評価、鎮痛、骨粗鬆症の精査・治療開始、整形外科紹介</td></tr>
+          <tr><td class="name">骨髄占拠性病変</td><td>通常より増強した胸骨圧痛</td><td>骨転移・多発性骨髄腫・白血病を念頭に置く参考所見</td><td>血算・LDH・M蛋白等の血液検査、画像評価、血液内科紹介</td></tr>
+          <tr><td class="name">剣状突起痛</td><td>剣状突起の突出・圧痛</td><td>妊娠・肥満・重量物作業など腹腔内圧上昇因子を聴取</td><td>生活指導(体重・姿勢・作業)、NSAIDs。難治例は局所麻酔薬注射や切除を検討</td></tr>
+          <tr><td class="name">胸鎖関節痛(SAPHO症候群)</td><td>滑膜炎・骨化過剰症・骨炎</td><td>痤瘡/掌蹠膿疱症/乾癬などの皮膚病変の有無を確認</td><td>NSAIDs、難治例はビスホスホネート等。皮膚科・リウマチ科と連携</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="tab-panel" id="panel-p-costal">
+      <div class="table-wrap"><table class="ref">
+        <thead><tr><th>病態</th><th>診断所見</th><th>鑑別ポイント</th><th>治療・マネジメント</th></tr></thead>
+        <tbody>
+          <tr><td class="name">介達痛(診察の基本)</td><td>骨折部から離れた部位の圧迫でも疼痛誘発</td><td>肋骨骨折・肋軟骨炎の診察で最初に確認する所見</td><td>診察手技そのもの。陽性なら骨折/炎症を疑い評価を進める</td></tr>
+          <tr><td class="name">肋軟骨炎</td><td>胸肋・肋軟骨接合部の圧痛・介達痛(八の字分布)。上位肋骨に多い</td><td>良性、自然軽快</td><td>NSAIDs、安静指導。通常数週間で軽快</td></tr>
+          <tr><td class="name">ティーチェ症候群</td><td>肋軟骨炎に類似、単発性で局所腫脹を伴う</td><td>SAPHO症候群・悪性腫瘍骨転移との鑑別が必要。経過観察必須</td><td>NSAIDs+経過観察(数週〜数か月)。腫脹遷延・増大時は画像/生検を再検討</td></tr>
+          <tr><td class="name">再発性多発軟骨炎</td><td>耳・鼻・目・喉症状、発熱を伴う全身性軟骨炎</td><td>ステロイド治療適応、早期の鑑別が必要</td><td>全身ステロイド投与、リウマチ膠原病科への紹介が必須</td></tr>
+          <tr><td class="name">肋骨骨折(ゴルフ)</td><td>左第4〜7肋骨背側</td><td>スイング時リードサイド負荷、下位肋骨の軟骨性固定による力の分散</td><td>鎮痛(NSAIDs/アセトアミノフェン)、深呼吸・排痰指導。保存的治療で軽快</td></tr>
+          <tr><td class="name">肋骨骨折(咳嗽)</td><td>第5〜9肋骨</td><td>前鋸筋(1-9肋骨)・外腹斜筋(5-12肋骨)の牽引が重なる部位。単純X線は感度不良、超音波が有用</td><td>同上に加え、咳嗽の原因検索と鎮咳薬の併用</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="tab-panel" id="panel-p-nerve">
+      <div class="table-wrap"><table class="ref">
+        <thead><tr><th>病態</th><th>診断所見</th><th>鑑別ポイント</th><th>治療・マネジメント</th></tr></thead>
+        <tbody>
+          <tr><td class="name">肋間神経痛</td><td>特発性は極めて稀</td><td>帯状疱疹・椎体炎・腫瘍・スリッピングリブ症候群を積極的に検索</td><td>原因疾患を同定し、それぞれの治療を優先。対症的にNSAIDs/神経障害性疼痛薬</td></tr>
+          <tr><td class="name">帯状疱疹</td><td>感覚過敏(軽擦で疼痛)、疼痛が皮疹に数日〜1週間先行し得る</td><td>両側性発症は極めて稀(Herpes zoster duplex bilateralis)。両側性は脊椎疾患を疑う</td><td>抗ウイルス薬(発症72時間以内が望ましい)、鎮痛(神経障害性疼痛薬併用)。帯状疱疹後神経痛のリスクを説明</td></tr>
+          <tr><td class="name">椎体炎</td><td>両側性の神経痛様疼痛、初期MRIは陰性のことあり</td><td>尿路感染から血行性播種の報告あり。発熱出現時はMRI再検を</td><td>血液培養、長期抗菌薬治療、整形外科/感染症科と連携し入院管理</td></tr>
+          <tr><td class="name">スリッピングリブ症候群</td><td>前屈で増悪・後屈で軽快、フッキングマニューバー陽性</td><td>下位肋骨(8-10)が上位肋骨下に滑り込み肋間神経を圧迫。剣状突起付近のクリッキング音</td><td>局所麻酔薬(±ステロイド)ブロック注射が有効。姿勢・体幹強化指導。難治例は外科的固定を検討</td></tr>
+          <tr><td class="name">頸椎症性神経根症(セルビカルアンジャイナ)</td><td>狭心症様前胸部痛、心カテ陰性</td><td>C4-C7病変。内側・外側胸筋神経(C5-C7)由来の筋原性関連痛。肩痛合併(C6母指/C7中指/C8小指)。スパーリング試験陽性</td><td>NSAIDs、頸椎牽引・理学療法。難治例は神経ブロックや手術を整形外科/脳神経外科へ相談</td></tr>
+          <tr><td class="name">ACNES・ラクネス・ポクネス</td><td>指1本大の限局圧痛、感覚過敏、カーネット試験陽性</td><td>前皮神経/外側皮枝/後枝の絞扼。右下腹部に好発し虫垂炎との誤診に注意</td><td>局所麻酔薬圧痛点注射(診断的治療を兼ねる)。無効例は反復注射・パルス高周波・神経切除術を検討</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="tab-panel" id="panel-p-muscle">
+      <div class="table-wrap"><table class="ref">
+        <thead><tr><th>病態</th><th>診断所見</th><th>鑑別ポイント</th><th>治療・マネジメント</th></tr></thead>
+        <tbody>
+          <tr><td class="name">大胸筋・小胸筋の触診</td><td>両手を合わせる動作→大胸筋収縮、腰に手を当てる動作→小胸筋収縮</td><td>触診による部位鑑別が可能</td><td>ストレッチ・安静、NSAIDs頓用</td></tr>
+          <tr><td class="name">プレコーディアルキャッチ症候群</td><td>30秒〜3分の短時間の鋭痛、左側優位、深呼吸・姿勢で誘発</td><td>肋間筋攣縮が原因。小児で肋骨骨折に次ぐ頻度、受診時の再現は困難</td><td>病態の説明のみで十分。姿勢を変える・深呼吸で軽快することを伝える</td></tr>
+          <tr><td class="name">流行性胸痛症(Bornholm病/デビルズグリップ)</td><td>深呼吸で増悪・咳で非増悪、胸水なし</td><td>コクサッキウイルスB群感染。パレコウイルスも類似所見。自然治癒</td><td>対症療法(NSAIDs)。通常1週間程度で自然治癒。周囲への感染性を説明</td></tr>
+          <tr><td class="name">パーキンソン病関連筋連縮</td><td>薬効変動(オンオフ現象)に一致した周期的腹痛・胸痛</td><td>CTで腹直筋肥厚を認めることあり</td><td>神経内科と抗パーキンソン病薬の調整を協議、筋弛緩薬の追加を検討</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="tab-panel" id="panel-p-vasc">
+      <div class="table-wrap"><table class="ref">
+        <thead><tr><th>病態</th><th>診断所見</th><th>鑑別ポイント</th><th>治療・マネジメント</th></tr></thead>
+        <tbody>
+          <tr><td class="name">モンドール病</td><td>強圧痛なし、軽擦で索状物を触知</td><td>表在性血栓性静脈炎。女性に多く、乳癌合併に注意</td><td>通常自然軽快(数週間)、NSAIDs対症療法。乳房精査(マンモグラフィ等)を推奨</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="tab-panel" id="panel-p-abd">
+      <div class="table-wrap"><table class="ref">
+        <thead><tr><th>病態</th><th>診断所見</th><th>鑑別ポイント</th><th>治療・マネジメント</th></tr></thead>
+        <tbody>
+          <tr><td class="name">脊椎圧迫骨折</td><td>下腹部痛が主訴、背部痛の自覚は約半数</td><td>胸腰椎移行部(Th10-L2)好発、当該デルマトームが下腹部に相当。体動時増悪が鍵。脊椎叩打痛・膀胱直腸障害の有無を確認</td><td>鎮痛、コルセット装着、骨粗鬆症治療(ビスホスホネート等)開始、リハビリ介入</td></tr>
+          <tr><td class="name">帯状疱疹後偽ヘルニア</td><td>立位でのみ腹部膨隆</td><td>腹壁筋緊張低下による。発症後数週間で出現し数か月で改善。後枝デルマトームは教科書より下方偏位との報告あり</td><td>経過観察(数か月で自然改善)、腹筋群のリハビリ</td></tr>
+          <tr><td class="name">ACNES(腹壁)</td><td>指1本大の限局圧痛点、カーネット試験陽性、感覚過敏</td><td>右下腹部好発、虫垂炎との誤診・不要な手術例あり</td><td>局所麻酔薬注射(診断的治療を兼ねる)。反復注射や神経ブロックで治療的効果</td></tr>
+          <tr><td class="name">特発性腹直筋鞘血腫</td><td>正中線を越えない腫瘤、カーネット徴候陽性、フォザーギル徴候(腹筋緊張時も触知可能)</td><td>抗凝固療法中/軽微な外傷(咳嗽)で発症。基礎疾患(肺癌等)精査の契機となり得る</td><td>保存的治療(圧迫・安静・鎮痛)が基本、抗凝固薬の調整。重症例は血管造影塞栓術/外科的血腫除去、基礎疾患精査</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap narrow">
+  <section id="pchecklist">
+    <div class="section-head" style="margin-top:20px;">
+      <span class="eyebrow">診療への応用</span>
+      <h2 class="section-title">問診・診察チェックリスト</h2>
+    </div>
+    <ul class="checklist">
+      <li>心臓疾患の除外だけでなく、胸壁症候群という積極的な診断名を患者に提示する</li>
+      <li>圧痛所見はACS除外の根拠として不十分(LR+ 0.3)。痛みの性状・部位の一致を確認する</li>
+      <li>両側性の肋間神経痛は特発性と即断せず、椎体炎・帯状疱疹重複などの器質的疾患を疑う</li>
+      <li>局所腫脹を伴う肋軟骨部痛(ティーチェ症候群)は、悪性腫瘍・SAPHO症候群との鑑別のためフォローを継続する</li>
+      <li>高齢者の下腹部痛では、体動時増悪の有無から脊椎圧迫骨折を鑑別に挙げる</li>
+      <li>右下腹部の限局圧痛+カーネット試験陽性ではACNESを疑い、不要な虫垂炎手術を避ける</li>
+      <li>圧痛部位と患者の訴える痛みの性状・部位が一致するかを、診断確定前に必ず照合する</li>
+    </ul>
+  </section>
+</div>
+
+<div class="wrap">
+  <footer>
+    <p>本ページは教育目的の要約です。実臨床における診断・治療方針の決定は、各種ガイドラインおよび原著文献に基づいて行ってください。</p>
+    <p>出典：楽和会まるたま病院 救急総合診療科 植原拓司氏「胸壁症候群」講義シリーズ、上田剛士『循環器　胸壁症候群を「自信をもって」診療できる身体診察とエビデンス』</p>
+  </footer>
+</div>
+
+</div><!-- /view-pro -->
+
+<script>
+document.querySelectorAll('.tab-scope').forEach(function(scope){
+  scope.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      scope.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+      scope.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+      btn.classList.add('active');
+      scope.querySelector('#panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+});
+
+function setMode(mode){
+  document.querySelectorAll('.mode-btn').forEach(function(b){
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  document.getElementById('view-patient').classList.toggle('active', mode === 'patient');
+  document.getElementById('view-pro').classList.toggle('active', mode === 'pro');
+  try{ localStorage.setItem('chestwall-mode', mode); }catch(e){}
+}
+document.querySelectorAll('.mode-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){ setMode(btn.dataset.mode); window.scrollTo(0,0); });
+});
+try{
+  var saved = localStorage.getItem('chestwall-mode');
+  if(saved === 'pro') setMode('pro');
+}catch(e){}
+</script>
