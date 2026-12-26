@@ -284,6 +284,7 @@ table.ref tbody tr:hover{background:var(--surface-2);}
 .manga{margin:0;min-width:0;width:100%;max-width:520px;}
 .manga img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--shadow);}
 .manga-overview{margin:28px auto 0;}
+.manga-in-detail{margin:16px auto 0;max-width:420px;}
 .tab-panel.manga-category.active{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);
   gap:24px;align-items:start;grid-template-areas:"details comic";
@@ -414,7 +415,7 @@ table.ref tbody tr:hover{background:var(--surface-2);}
 
     <div class="tab-panel active manga-category" id="panel-bone">
     <figure class="manga ">
-      <img src="images/manga/bone.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="肋軟骨炎：胸の骨と軟骨のつなぎ目が痛む場合は、心臓などの病気も確認し、痛みが長引いたり腫れたりしたら再受診を。">
+      <img src="images/manga/bone.webp?v=2" width="1024" height="1536" loading="lazy" decoding="async" alt="せきで起こる肋骨骨折：強いせきが続いた後の胸の横の痛みは、肋骨骨折のことがあります。せきも痛みも医療機関で相談しましょう。">
     </figure>
       <div class="cond-list">
         <details class="cond">
@@ -429,10 +430,13 @@ table.ref tbody tr:hover{background:var(--surface-2);}
           <div class="body"><p>みぞおちの上にある小さな骨、剣状突起の痛みです。妊娠中や体重の変化、重い荷物を持つ仕事など、おなかに力がかかる状況で骨が前に出っ張り、痛むことがあります。</p></div>
         </details>
         <details class="cond">
-          <summary><span>鎖骨のつけ根が痛い<span class="sub">胸鎖関節痛</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <summary><span>鎖骨のつけ根が痛い<span class="sub">胸鎖関節痛・SAPHO症候群</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
           <div class="body">
             <p>鎖骨と胸骨の継ぎ目の関節痛です。多くは心配いりませんが、にきびのような皮膚の吹き出物や手のひら・足の裏の膿疱があわせて出ている場合は、全身性の疾患(SAPHO症候群)のサインのことがあります。</p>
             <div class="tip">皮膚の変化に心当たりがあれば、そのことも医師に伝えてみてください。</div>
+            <figure class="manga manga-in-detail">
+              <img src="images/manga/sapho.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="SAPHO症候群：鎖骨のつけ根の痛みと手のひらの膿疱などの皮膚症状が手がかりになります。皮膚科やリウマチ科と連携して評価します。">
+            </figure>
           </div>
         </details>
         <details class="cond">
@@ -479,7 +483,7 @@ table.ref tbody tr:hover{background:var(--surface-2);}
 
     <div class="tab-panel manga-category" id="panel-muscle">
     <figure class="manga ">
-      <img src="images/manga/muscle.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="胸の筋肉痛：久しぶりの運動の翌日に胸の筋肉がこわばることがあります。痛みが続くときは再診を。">
+      <img src="images/manga/muscle.webp?v=2" width="1024" height="1536" loading="lazy" decoding="async" alt="胸の筋肉痛：荷物運びなどで胸の筋肉を普段以上に使うと、翌日に腕を動かした際に筋肉痛が起こることがあります。無理をせず痛みが続くときは再診を。">
     </figure>
       <div class="cond-list">
         <details class="cond">
@@ -503,7 +507,7 @@ table.ref tbody tr:hover{background:var(--surface-2);}
 
     <div class="tab-panel manga-category" id="panel-skin">
     <figure class="manga ">
-      <img src="images/manga/skin.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="モンドール病：胸の横にひものようなものを触れる場合、皮膚のすぐ下の血管の炎症が原因のことがあります。乳房の病気も確認します。">
+      <img src="images/manga/skin.webp?v=2" width="1024" height="1536" loading="lazy" decoding="async" alt="モンドール病：胸の横にひものような索状物が触れる場合、皮膚のすぐ下の血管の炎症が原因のことがあります。乳房の病気も確認します。">
     </figure>
       <div class="cond-list">
         <details class="cond">
@@ -518,7 +522,7 @@ table.ref tbody tr:hover{background:var(--surface-2);}
 
     <div class="tab-panel manga-category" id="panel-abdomen">
     <figure class="manga ">
-      <img src="images/manga/abdomen.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="腹壁の神経痛（ACNES）：一点の痛みが腹筋に力を入れると強くなることがあります。内臓の病気も確認して治療を考えます。">
+      <img src="images/manga/abdomen.webp?v=2" width="1024" height="1536" loading="lazy" decoding="async" alt="腹壁の神経痛（ACNES）：おなかの特定の一点が痛み、腹筋を緊張させると痛みが強まる場合は腹壁痛の可能性があります。内臓の病気も確認します。">
     </figure>
       <div class="cond-list">
         <details class="cond">
