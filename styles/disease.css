@@ -809,3 +809,93 @@ footer{margin-top:38px}
   .related-section .related-link .visual-art{width:44px}
   .related-arrow{width:22px;height:22px}
 }
+
+/* Comparison pages and compact condition-specific comparisons. */
+.menu-main .menu-compare,.type-quick a.comparison-hero-link{background:var(--mint-wash);border-color:var(--accent);color:var(--accent-strong)}
+.comparison-mark{display:inline-block;flex:none;width:33px;height:33px;border:1px solid var(--line);border-radius:8px;background:
+ linear-gradient(var(--accent-strong),var(--accent-strong)) 8px 9px/17px 2px no-repeat,
+ linear-gradient(var(--accent),var(--accent)) 8px 15px/17px 2px no-repeat,
+ linear-gradient(var(--accent),var(--accent)) 8px 21px/17px 2px no-repeat,
+ var(--surface)}
+.comparison-inline-link{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:8px 14px;margin-top:14px;border:1px solid var(--accent);background:var(--mint-wash);color:var(--accent-strong);border-radius:10px;text-decoration:none;font-weight:700}
+.menu-page-links a:last-child{grid-column:auto}
+.comparison-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:28px;padding:30px;margin:14px 0 20px;border-radius:24px;background:var(--hero-wash);border:1px solid var(--line);box-shadow:var(--soft-shadow)}
+.comparison-hero h1{font-size:clamp(1.65rem,4vw,2.55rem);line-height:1.4;margin:0 0 13px}
+.comparison-hero p{color:var(--ink-soft);margin:0;line-height:1.7}
+.comparison-hero img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
+.compare-intro{color:var(--ink-soft);margin-top:14px}
+.compare-intro p{margin:0}
+.compare-categories{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:20px 0}
+.compare-categories a{display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:54px;padding:9px;background:var(--mint-wash);border:1px solid var(--line);border-radius:11px;color:var(--accent-strong);font-weight:700;text-decoration:none;font-size:.96rem;line-height:1.4}
+.compare-categories a:hover{border-color:var(--accent)}
+.compare-categories .visual-art{width:33px;border-radius:7px}
+.compare-categories a span:last-child{margin-left:auto}
+.compare-category,.comparison-detail{background:var(--card-wash);margin-block:18px;padding:22px}
+.compare-category-heading{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.compare-category-heading h2{margin:0;font-size:1.5rem}
+.compare-category-heading .visual-art{width:48px;border-radius:9px}
+.compare-category-note,.compare-disclaimer{font-size:.92rem;color:var(--ink-soft);margin:0 0 10px}
+.compare-table-wrap{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--surface);margin-top:12px}
+.compare-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.95rem;line-height:1.55}
+.compare-col-disease{width:23%}.compare-col-location{width:27%}.compare-col-pain{width:24%}.compare-col-clue{width:26%}
+.compare-table thead th{background:var(--mint-wash);color:var(--accent-strong);font-weight:700;text-align:left;padding:12px;border-bottom:1px solid var(--line)}
+.compare-table tbody th,.compare-table td{vertical-align:middle;text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.compare-table tbody th{font-weight:700;background:var(--card-wash)}
+.compare-table tbody tr:last-child :is(th,td){border-bottom:none}
+.compare-table .compare-disease-name{font-size:1rem;font-weight:700;line-height:1.5;color:var(--accent-strong);text-underline-offset:3px}
+.compare-table a.compare-disease-name{display:inline-block}
+.compare-table .compare-clue{background:var(--mint-wash);color:var(--accent-strong)}
+.compare-location{display:flex;align-items:center;gap:8px;min-width:0}
+.compare-location>span:last-child{min-width:0}
+.compare-mini{display:block;flex:none;width:69px;aspect-ratio:1;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#dce4d9}
+.compare-mini-stage{display:block;position:relative;width:100%;height:100%;overflow:hidden}
+.compare-mini-stage .pain-model{display:block}
+.compare-mini-stage .pain-mark-point::after,.compare-mini-stage .pain-mark-focus::after{border-width:.75px}
+.compare-current th,.compare-current td{background:var(--blue-wash)!important}
+.compare-current .compare-clue{background:var(--mint-wash)!important}
+.compare-current-label{display:block;width:max-content;max-width:100%;padding:3px 7px;border-radius:6px;background:var(--strong-wash);color:#fff;font-size:.75rem;font-weight:700;margin-bottom:5px;line-height:1.35}
+.comparison-detail{scroll-margin-top:10px;background:var(--blue-wash);margin:0}
+.comparison-detail .compare-col-location{width:24%}.comparison-detail .compare-col-clue{width:29%}
+.comparison-bottom-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.comparison-sources{margin-top:20px}
+.compare-page footer a{color:var(--accent-strong)}
+@media(max-width:760px){
+ #view-patient .hero-actions a:last-child{grid-column:auto}
+ #view-patient .hero-actions a:last-child .quick-label{flex:1}
+ .comparison-hero-link .comparison-mark{width:30px;height:30px}
+ .comparison-hero{grid-template-columns:1fr;gap:14px;padding:16px;margin:8px 0 15px;border-radius:16px}
+ .comparison-hero .eyebrow{margin-bottom:7px}
+ .comparison-hero h1{font-size:clamp(1.6rem,6.5vw,2rem);margin-bottom:9px}
+ .compare-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:16px 0}
+ .compare-categories a:last-child{grid-column:1/-1}
+ .compare-categories a{min-height:48px;font-size:.92rem;padding:7px}
+ .compare-categories .visual-art{width:30px}
+ .compare-category,.comparison-detail{padding:12px 10px;margin-block:15px}
+ .comparison-detail{margin:0}
+ .compare-category-heading{margin-bottom:8px}
+ .compare-category-heading h2{font-size:1.28rem}
+ .compare-category-heading .visual-art{width:38px}
+ .compare-table-wrap{border:none;border-radius:0;overflow:visible;background:transparent;margin:8px 0 0}
+ .compare-table{display:block;table-layout:auto;width:100%;font-size:.94rem}
+ .compare-table colgroup{display:none}
+ .compare-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .compare-table tbody{display:grid;gap:10px;width:100%}
+ .compare-table tr{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);min-width:0}
+ .compare-table tbody th{display:block;padding:12px 10px;border-bottom:1px solid var(--line);background:var(--mint-wash);font-size:1.06rem}
+ .compare-table a.compare-disease-name{display:flex;align-items:center;min-height:44px;justify-content:space-between;gap:5px;padding:0}
+ .compare-table td{display:grid;width:100%;grid-template-columns:90px minmax(0,1fr);gap:8px;align-items:start;padding:10px;border-bottom:1px solid var(--line);line-height:1.55}
+ .compare-table tbody tr:last-child :is(th,td){border-bottom:1px solid var(--line)}
+ .compare-table tbody tr td:last-child{border-bottom:0!important}
+ .compare-table td::before{content:attr(data-label);color:var(--ink-soft);font-size:.81rem;line-height:1.4;font-weight:700}
+ .compare-table .compare-clue::before{color:var(--accent-strong)}
+ .compare-location{gap:8px}
+ .compare-mini{width:51px}
+ .compare-table .compare-current th{border-top:3px solid var(--accent)}
+ .comparison-bottom-links{grid-template-columns:1fr;gap:0}
+}
+@media(max-width:360px){
+ .compare-table td{grid-template-columns:77px minmax(0,1fr);gap:6px;padding:9px 8px}
+ .compare-location{gap:6px}
+ .compare-mini{width:43px}
+ .comparison-mark{width:26px}
+}
