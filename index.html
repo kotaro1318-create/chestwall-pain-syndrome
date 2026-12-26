@@ -279,6 +279,23 @@ table.ref tbody tr:hover{background:var(--surface-2);}
   border:1px solid var(--line);border-radius:10px;font-size:.9rem;color:var(--ink-soft);
 }
 .checklist li::before{content:"□";color:var(--accent);flex:none;font-weight:700;}
+
+/* ---------- Patient education comics ---------- */
+.manga{margin:0;min-width:0;width:100%;max-width:520px;}
+.manga img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--shadow);}
+.manga-overview{margin:28px auto 0;}
+.tab-panel.manga-category.active{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);
+  gap:24px;align-items:start;grid-template-areas:"details comic";
+}
+.manga-category>.manga{grid-area:comic;justify-self:center;}
+.manga-category>.cond-list{grid-area:details;min-width:0;}
+@media(max-width:760px){
+  .tab-panel.manga-category.active{display:flex;flex-direction:column;align-items:stretch;gap:20px;}
+  .manga-category>.manga{max-width:460px;align-self:center;}
+  .manga-overview{margin-top:22px;}
+}
+
 </style>
 </head>
 <body>
@@ -348,6 +365,9 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       </ul>
       <p class="answer">それ、心臓ではなく「胸の壁」が原因の、よくある良性の痛みかもしれません。</p>
     </div>
+    <figure class="manga manga-overview">
+      <img src="images/manga/patient-overview.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="胸の痛み、心臓だけじゃない：検査で異常がなくても胸の壁に原因があることがあります。強い胸痛、冷や汗、急な息苦しさは119番へ。">
+    </figure>
   </section>
 
   <section id="about">
@@ -392,7 +412,10 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       <button class="tab-btn" data-tab="abdomen">おなか(腹壁)</button>
     </div>
 
-    <div class="tab-panel active" id="panel-bone">
+    <div class="tab-panel active manga-category" id="panel-bone">
+    <figure class="manga ">
+      <img src="images/manga/bone.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="肋軟骨炎：胸の骨と軟骨のつなぎ目が痛む場合は、心臓などの病気も確認し、痛みが長引いたり腫れたりしたら再受診を。">
+    </figure>
       <div class="cond-list">
         <details class="cond">
           <summary><span>胸の骨(胸骨)を押すと痛い<span class="sub">胸骨筋症候群・非外傷性骨折など</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -423,7 +446,10 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       </div>
     </div>
 
-    <div class="tab-panel" id="panel-nerve">
+    <div class="tab-panel manga-category" id="panel-nerve">
+    <figure class="manga ">
+      <img src="images/manga/nerve.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="帯状疱疹：服が触れるとピリピリ痛み、数日後に片側だけ発疹が現れることがあります。早めの受診と治療が大切です。">
+    </figure>
       <div class="cond-list">
         <details class="cond">
           <summary><span>原因不明のピリッとした痛み<span class="sub">肋間神経痛(要注意サイン)</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -451,7 +477,10 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       </div>
     </div>
 
-    <div class="tab-panel" id="panel-muscle">
+    <div class="tab-panel manga-category" id="panel-muscle">
+    <figure class="manga ">
+      <img src="images/manga/muscle.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="胸の筋肉痛：久しぶりの運動の翌日に胸の筋肉がこわばることがあります。痛みが続くときは再診を。">
+    </figure>
       <div class="cond-list">
         <details class="cond">
           <summary><span>運動した後に胸まわりがこわばる<span class="sub">大胸筋・小胸筋の筋肉痛</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -472,7 +501,10 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       </div>
     </div>
 
-    <div class="tab-panel" id="panel-skin">
+    <div class="tab-panel manga-category" id="panel-skin">
+    <figure class="manga ">
+      <img src="images/manga/skin.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="モンドール病：胸の横にひものようなものを触れる場合、皮膚のすぐ下の血管の炎症が原因のことがあります。乳房の病気も確認します。">
+    </figure>
       <div class="cond-list">
         <details class="cond">
           <summary><span>軽くつまむと、ひものような芯を感じる<span class="sub">モンドール病</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -484,7 +516,10 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       </div>
     </div>
 
-    <div class="tab-panel" id="panel-abdomen">
+    <div class="tab-panel manga-category" id="panel-abdomen">
+    <figure class="manga ">
+      <img src="images/manga/abdomen.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="腹壁の神経痛（ACNES）：一点の痛みが腹筋に力を入れると強くなることがあります。内臓の病気も確認して治療を考えます。">
+    </figure>
       <div class="cond-list">
         <details class="cond">
           <summary><span>下腹部が痛いのに、実は背骨が原因<span class="sub">脊椎の圧迫骨折</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
@@ -589,6 +624,9 @@ table.ref tbody tr:hover{background:var(--surface-2);}
     <h3>最重要ピットフォール：圧痛はACSの除外根拠にならない</h3>
     <p>胸壁の圧痛所見単独での急性冠症候群(ACS)除外に対する陽性尤度比(LR+)は<span class="stat">0.3</span>程度と報告されている。検査前確率20%の症例に当てはめても、圧痛陽性のみでは検査後確率が<span class="stat">約7%</span>残存し、安全域とは言い難い。圧痛部位と患者が訴える痛みの性状・部位が一致しているかを必ず確認し、心電図等による評価を経て初めて診断を確定する。</p>
   </div>
+  <figure class="manga manga-overview">
+      <img src="images/manga/professional.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="圧痛があっても心臓病は除外できません。病歴・リスク・心電図を確認し必要な検査を行い、危険な疾患を評価したうえで胸壁痛の原因と経過を説明します。">
+    </figure>
 </div>
 
 <div class="wrap">
