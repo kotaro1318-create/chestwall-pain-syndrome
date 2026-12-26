@@ -549,3 +549,7 @@ footer{margin-top:38px}
  .detail-top.art-banner{grid-template-columns:minmax(0,1fr) 74px;padding:16px}
  .callout-art,.clinic-note .callout-art{width:78px}
 }
+
+#view-patient h1.hero-title{font-size:clamp(1.75rem,3.3vw,2.22rem)}
+.hero-title-tail{display:inline-block;white-space:nowrap}
+@media(max-width:760px){#view-patient h1.hero-title{font-size:clamp(1.6rem,5.6vw,2rem)}}
