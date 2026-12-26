@@ -94,7 +94,12 @@ h1.hero-title em{
 .hero-lead{font-size:1.02rem;color:var(--ink-soft);margin:0;max-width:52ch;}
 .hero-fig{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;margin:0;}
 .hero-fig img{display:block;width:100%;max-width:500px;height:auto;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);background:var(--surface-2);}
-.hero-fig figcaption{font-size:.78rem;color:var(--ink-soft);margin:9px 0 0;}
+#view-pro .hero-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px;}
+#view-pro .hero-fig img{max-width:560px;}
+@media (max-width:760px){
+  #view-pro .hero-grid{grid-template-columns:1fr;gap:24px;}
+  #view-pro .hero-fig{max-width:540px;}
+}
 
 @media (max-width:760px){
   .hero-grid{grid-template-columns:1fr;gap:28px;}
@@ -597,8 +602,7 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       <p class="hero-lead">プライマリケア・救急外来を受診する胸痛の最頻原因は、循環器・呼吸器・消化器疾患ではなく胸壁そのものであることが知られています。除外診断だけで終わらせず、身体診察所見に基づいて積極的に診断名を提示するための鑑別リファレンスです。</p>
     </div>
     <figure class="hero-fig">
-      <img src="images/hero/professional.webp" width="1200" height="900" alt="胸骨、肋骨、肋軟骨、肋間神経を色分けした3D解剖模型風の胸壁の模式図" decoding="async" loading="lazy">
-      <figcaption>胸壁の構造（模式図）</figcaption>
+      <img src="images/hero/pain-locations.webp" width="1536" height="1024" alt="代表的な痛みの部位を示す胸壁模式図：SAPHO症候群、肋軟骨炎、肋骨骨折、スリッピングリブ症候群、ティーチェ症候群、胸骨筋症候群、肋間神経痛、剣状突起痛" decoding="async" loading="lazy">
     </figure>
   </div>
 </div>
