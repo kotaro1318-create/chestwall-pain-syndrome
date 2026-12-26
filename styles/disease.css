@@ -553,3 +553,59 @@ footer{margin-top:38px}
 #view-patient h1.hero-title{font-size:clamp(1.75rem,3.3vw,2.22rem)}
 .hero-title-tail{display:inline-block;white-space:nowrap}
 @media(max-width:760px){#view-patient h1.hero-title{font-size:clamp(1.6rem,5.6vw,2rem)}}
+
+/* Disease-specific pain maps. Shared 3D model sheets, independent clinical location overlays. */
+.pain-figure{
+  margin:22px 0 20px;padding:17px;
+  background:linear-gradient(145deg,#f4faf7 0%,#e8f2ec 58%,#e6eef2 100%);
+  border:1px solid #d4e3dc;border-radius:19px;
+  box-shadow:0 8px 24px -21px rgba(23,66,53,.5);
+}
+.pain-figure .pain-map-title{
+  margin:0 0 12px;text-align:center;color:#285c4e;
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+  font-size:1.03rem;line-height:1.5;font-weight:700;
+}
+.pain-map-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:370px;margin:0 auto}
+.pain-map-grid-double{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;gap:9px}
+.pain-map-view{min-width:0}
+.pain-map-stage{position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:13px;background:#dce4d9;border:1px solid rgba(40,92,78,.14);box-shadow:0 4px 15px -12px #214e42}
+.pain-map-stage.pain-map-crop,.pain-map-grid-double .pain-map-stage{aspect-ratio:100 / 82}
+.pain-model{position:absolute;top:0;left:0;width:100%;aspect-ratio:1;background-size:200% 200%;background-repeat:no-repeat}
+.pain-model-rib-front,.pain-model-rib-oblique,.pain-model-neck,.pain-model-spine-back{background-image:url('/images/pain-maps/skeleton-models.webp')}
+.pain-model-body-front,.pain-model-body-side,.pain-model-muscle,.pain-model-bulge{background-image:url('/images/pain-maps/body-models.webp')}
+.pain-model-rib-front,.pain-model-body-front{background-position:0 0}
+.pain-model-rib-oblique,.pain-model-body-side{background-position:100% 0}
+.pain-model-neck,.pain-model-muscle{background-position:0 100%}
+.pain-model-spine-back,.pain-model-bulge{background-position:100% 100%}
+.pain-mark{
+  position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);
+  border-radius:50%;transform:translate(-50%,-50%) rotate(var(--angle));
+  background:radial-gradient(ellipse at center,rgba(222,58,30,.92) 0%,rgba(241,82,33,.74) 29%,rgba(250,133,52,.39) 52%,rgba(255,151,52,0) 74%);
+  pointer-events:none;
+}
+.pain-mark-area{background:radial-gradient(ellipse at center,rgba(235,71,35,.85) 0%,rgba(245,91,37,.65) 38%,rgba(255,140,55,.32) 58%,transparent 75%)}
+.pain-mark-point::after,.pain-mark-focus::after{
+  content:"";position:absolute;left:50%;top:50%;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:#e94625;border:1.5px solid #fff5e4;border-radius:50%;box-shadow:0 0 0 1px rgba(177,48,20,.65),0 1px 3px rgba(110,33,13,.25);
+}
+.pain-mark-focus::before{
+  content:"";position:absolute;inset:19%;border:1.5px solid #ed6f2d;border-radius:50%;box-shadow:0 0 0 2px rgba(255,244,213,.55);
+}
+.pain-mark-cord{border-radius:999px;background:radial-gradient(ellipse at center,rgba(226,71,36,.88) 0%,rgba(240,99,35,.75) 42%,rgba(255,137,57,.34) 65%,transparent 78%)}
+.pain-mark-cord::after{content:"";position:absolute;inset:12% 38%;background:#d95d33;border-radius:999px;box-shadow:0 0 0 1px rgba(252,218,172,.5)}
+.pain-mark-bulge{background:radial-gradient(ellipse at center,rgba(39,139,146,.13) 0%,rgba(39,139,146,.16) 47%,rgba(39,139,146,0) 70%)}
+.pain-mark-bulge::after{content:"";position:absolute;inset:12%;border-radius:50%;border:2px dashed #247e8e;box-shadow:0 0 0 1px rgba(234,255,251,.75)}
+.pain-view-label{display:block;text-align:center;font-size:.86rem;font-weight:700;color:#385c52;margin-top:7px}
+.pain-figure figcaption{text-align:center;margin:12px auto 0;line-height:1.65;color:#244940}
+.pain-map-location{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:.91rem;font-weight:700}
+.pain-key{display:inline-block;flex:none;width:12px;height:12px;border:1px solid #d65327;border-radius:50%;background:radial-gradient(circle,#eb5e2d 0%,#f5bf8e 100%)}
+.pain-figure-bulge .pain-key{border:2px dashed #247e8e;background:#d1e8e7}
+.pain-map-note{display:block;font-size:.76rem;line-height:1.5;color:#48635a;margin-top:4px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pain-figure{background:linear-gradient(145deg,#1e362f,#203a37);border-color:#35564b}
+:root:not([data-theme="light"]) .pain-figure :is(.pain-map-title,figcaption,.pain-view-label){color:#d5eee4}
+:root:not([data-theme="light"]) .pain-map-note{color:#bad6cb}}
+:root[data-theme="dark"] .pain-figure{background:linear-gradient(145deg,#1e362f,#203a37);border-color:#35564b}
+:root[data-theme="dark"] .pain-figure :is(.pain-map-title,figcaption,.pain-view-label){color:#d5eee4}
+:root[data-theme="dark"] .pain-map-note{color:#bad6cb}
+@media(max-width:760px){.pain-figure{padding:12px;margin-block:19px}.pain-map-grid{max-width:340px}.pain-map-grid-double{max-width:none;gap:6px}.pain-view-label{font-size:.75rem}.pain-map-location{font-size:.86rem}}
