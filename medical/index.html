@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="/styles/disease.css">
 <noscript><style>.tab-panel{display:block!important;margin-bottom:18px}.tabs{display:none}</style></noscript>
 </head>
-<body><nav class="mode-switch" aria-label="表示モード"><a class="mode-btn"  href="/">患者さん向け</a><a class="mode-btn active" aria-current="page" href="/medical/">医療従事者向け</a></nav><main class="site-main"><div id="view-pro" class="view active">
+<body><header class="mode-switch"><nav class="mode-options" aria-label="表示モード"><a class="mode-btn"  href="/">患者さん向け</a><a class="mode-btn active" aria-current="page" href="/medical/">医療従事者向け</a></nav><details class="site-menu"><summary class="menu-toggle"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label">メニュー</span></summary><nav class="menu-panel" aria-label="サイトメニュー"><div class="menu-main"><a href="/">患者さん向けトップ<span aria-hidden="true">›</span></a><a href="/medical/" aria-current="page">医療従事者向け<span aria-hidden="true">›</span></a></div><div class="menu-section-label">疾患の分類から探す</div><div class="menu-categories"><a href="/?category=bone#types"><span class="visual-art art-bone" aria-hidden="true"></span><span>骨・軟骨</span><span class="menu-arrow" aria-hidden="true">›</span></a><a href="/?category=nerve#types"><span class="visual-art art-nerve" aria-hidden="true"></span><span>神経</span><span class="menu-arrow" aria-hidden="true">›</span></a><a href="/?category=muscle#types"><span class="visual-art art-muscle" aria-hidden="true"></span><span>筋肉</span><span class="menu-arrow" aria-hidden="true">›</span></a><a href="/?category=skin#types"><span class="visual-art art-skin" aria-hidden="true"></span><span>皮膚・血管</span><span class="menu-arrow" aria-hidden="true">›</span></a><a href="/?category=abdomen#types"><span class="visual-art art-abdomen" aria-hidden="true"></span><span>腹壁</span><span class="menu-arrow" aria-hidden="true">›</span></a></div></nav></details></header><main class="site-main"><div id="view-pro" class="view active">
 
 <div class="wrap hero">
   <div class="hero-grid">
@@ -199,4 +199,4 @@ if(location.pathname==='/' && params.get('mode')==='pro')location.replace('/medi
 function selectCategory(category){Array.from(document.querySelectorAll('#types .tab-btn')).find(b=>b.dataset.tab===category)?.click();}
 document.querySelectorAll('[data-category-link]').forEach(a=>a.addEventListener('click',()=>selectCategory(a.dataset.categoryLink)));
 if(params.has('category'))selectCategory(params.get('category'));
-</script></body></html>
+</script><script src="/scripts/site-menu.js" defer></script></body></html>

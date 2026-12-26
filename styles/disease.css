@@ -732,3 +732,80 @@ footer{margin-top:38px}
   .tab-btn{min-height:76px}
   .article-nav a{font-size:.87rem}
 }
+
+/* Shared navigation; native disclosure works even when JavaScript is unavailable. */
+.mode-switch{align-items:center;gap:12px}
+.mode-options{display:flex;gap:8px;align-items:center;justify-content:center;min-width:0}
+.site-menu{position:relative;flex:none;min-width:0}
+.menu-toggle{display:flex;align-items:center;justify-content:center;gap:9px;min-width:44px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card-wash);color:var(--accent-strong);font-size:.9rem;font-weight:700;line-height:1.3;cursor:pointer;list-style:none}
+.menu-toggle::-webkit-details-marker{display:none}
+.menu-toggle::marker{content:""}
+.menu-toggle:hover,.site-menu[open] .menu-toggle{border-color:var(--accent);background:var(--mint-wash)}
+.menu-bars{position:relative;display:block;flex:none;width:22px;height:18px}
+.menu-bars span{display:block;position:absolute;width:22px;height:2px;left:0;background:currentColor;border-radius:99px;transition:transform .16s,opacity .16s}
+.menu-bars span:nth-child(1){top:1px}
+.menu-bars span:nth-child(2){top:8px}
+.menu-bars span:nth-child(3){top:15px}
+.site-menu[open] .menu-bars span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.site-menu[open] .menu-bars span:nth-child(2){opacity:0}
+.site-menu[open] .menu-bars span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.menu-panel{position:absolute;right:0;top:calc(100% + 9px);width:320px;max-width:calc(100vw - 34px);max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 16px 46px -15px rgba(12,52,41,.40);z-index:90}
+.menu-main,.menu-categories{display:grid;gap:6px}
+.menu-panel a{display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card-wash);color:var(--ink);font-size:.95rem;font-weight:700;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+.menu-panel a:hover,.menu-panel a:focus-visible,.menu-panel a[aria-current="page"]{border-color:var(--accent);background:var(--mint-wash)}
+.menu-panel a[aria-current="page"]{color:var(--accent-strong)}
+.menu-main a>span:last-child,.menu-arrow{margin-left:auto;color:var(--accent-strong);font-size:1.25rem;flex:none}
+.menu-section-label{font-size:.86rem;font-weight:700;color:var(--ink-soft);margin:14px 2px 7px}
+.menu-categories .visual-art{width:34px;border-radius:8px}
+.menu-page-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.menu-page-links a{min-height:44px;justify-content:center;padding:6px 4px;font-size:.88rem;text-align:center;background:var(--mint-wash);color:var(--accent-strong)}
+.menu-page-links a:last-child{grid-column:1/-1}
+.detail-nav{position:sticky;top:0;z-index:55;background:var(--surface);gap:12px;padding-block:9px;box-shadow:0 4px 17px -14px rgba(24,71,57,.35)}
+.detail-nav .detail-brand{margin-right:auto;line-height:1.4}
+.detail-nav .pro-link{min-height:44px;display:inline-flex;align-items:center}
+.detail-nav .menu-panel a{color:var(--ink)}
+.detail-nav .menu-panel .menu-page-links a{color:var(--accent-strong)}
+.detail-article .article-nav .related-jump{border-color:var(--accent);background:var(--mint-wash);color:var(--accent-strong)}
+/* Related conditions: full-card links, clinical clue from each existing disease page. */
+.related-section{background:var(--hero-wash);padding:24px;scroll-margin-top:12px}
+.related-section h2{margin-bottom:15px}
+.related-list{gap:12px}
+.related-section .related-link{
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  min-width:0;padding:13px 14px 14px;border:1px solid var(--line);
+  border-radius:14px;background:var(--card-wash);box-shadow:var(--soft-shadow);
+  text-decoration:none;color:var(--ink);transition:background .15s,border-color .15s;
+}
+.related-section .related-link:hover,.related-section .related-link:focus-visible{background:var(--mint-wash);border-color:var(--accent)}
+.related-section .related-link .visual-art{width:66px;border-radius:11px}
+.related-copy{display:flex;min-width:0;flex-direction:column;gap:5px;line-height:1.55;overflow-wrap:anywhere}
+.related-name{font-size:1.06rem;font-weight:700;color:var(--accent-strong);line-height:1.45;text-decoration:underline;text-underline-offset:3px}
+.related-summary{display:block;color:var(--ink-soft);font-size:.94rem;font-weight:400;line-height:1.6}
+.related-arrow{position:absolute;top:15px;right:14px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mint-wash);color:var(--accent-strong);font-size:1.5rem;font-weight:700;line-height:1;flex:none}
+.all-diseases-link{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;margin-top:14px;padding:8px 14px;border:1px solid var(--accent);border-radius:10px;background:var(--surface);font-weight:700;color:var(--accent-strong);text-decoration:none}
+.all-diseases-link:hover{background:var(--mint-wash)}
+.all-diseases-link span{font-size:1.3rem}
+@media(max-width:760px){
+  .mode-switch{gap:7px;padding:7px 10px}
+  .mode-options{flex:1;gap:6px}
+  .mode-options .mode-btn{flex:1;margin:0;max-width:none;min-width:0;min-height:46px;font-size:.86rem;padding:6px 4px;line-height:1.35}
+  .menu-toggle{width:57px;height:49px;min-height:49px;padding:4px 5px;gap:3px;flex-direction:column;border-radius:10px}
+  .menu-label{font-size:.69rem;letter-spacing:0}
+  .menu-panel{width:min(320px, calc(100vw - 34px));right:0;padding:10px}
+  .detail-nav{padding:7px 12px;min-height:63px}
+  .detail-nav .pro-link{display:none}
+  .detail-nav .detail-brand{font-size:1.02rem}
+  .related-section{padding:15px 12px}
+  .related-section .related-link{display:grid;grid-template-columns:54px minmax(0,1fr) 25px;align-items:center;gap:10px;padding:13px 10px;min-height:88px}
+  .related-section .related-link .visual-art{width:54px;border-radius:9px}
+  .related-name{font-size:1.03rem}
+  .related-summary{font-size:.93rem;line-height:1.55}
+  .related-arrow{position:static;width:25px;height:25px;font-size:1.35rem}
+}
+@media(max-width:360px){
+  .mode-options .mode-btn{font-size:.80rem;padding-inline:3px}
+  .menu-toggle{width:51px}
+  .related-section .related-link{grid-template-columns:44px minmax(0,1fr) 22px;gap:8px;padding:11px 9px}
+  .related-section .related-link .visual-art{width:44px}
+  .related-arrow{width:22px;height:22px}
+}
