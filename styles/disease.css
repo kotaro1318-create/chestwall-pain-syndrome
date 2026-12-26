@@ -328,3 +328,43 @@ table.ref tbody tr:hover{background:var(--surface-2);}
 .detail-comic img{display:block;width:100%;height:auto}
 .detail-bottom{margin:28px 0 12px}
 @media(max-width:760px){.disease-list,.detail-grid{grid-template-columns:1fr}.detail-nav{gap:8px}.detail-card{padding:20px}.type-quick a{padding:9px 12px}.detail-grid{gap:20px}.detail-top{margin-top:16px}}
+
+/* Search-friendly content and article navigation */
+.mode-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.site-main{display:block}
+.article-nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 25px;font-size:.9rem}
+.article-nav a,.inline-links a,.source-list a,.related-card a,.intent-links a{color:var(--accent-strong);text-underline-offset:3px}
+.article-nav a{font-weight:700}
+.detail-article{padding:0 0 8px}
+.detail-card h3,.seo-section h3{color:var(--ink);font-size:1.02rem;margin:16px 0 6px}
+.detail-card ul,.seo-section ul{padding-left:1.35em;margin:8px 0 14px}
+.detail-card li,.seo-section li{margin-bottom:7px}
+.detail-card .article-hint{color:var(--ink-soft);font-size:.87rem;border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.detail-comic figcaption{font-size:.8rem;color:var(--ink-soft);text-align:center;padding:8px 0 0}
+.article-sections{display:grid;gap:14px;margin-top:24px}
+.seo-section,.clinic-note{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px;box-shadow:var(--shadow)}
+.seo-section h2,.clinic-note h2{font-size:1.25rem;margin:0 0 12px;line-height:1.5}
+.seo-section p,.clinic-note p{margin:0 0 10px;color:var(--ink-soft);font-size:.95rem}
+.seo-section p:last-child,.clinic-note p:last-child{margin-bottom:0}
+.seo-section,.detail-card,#questions,#symptom-index{scroll-margin-top:82px}
+.faq-item{border-top:1px solid var(--line);padding:13px 0}
+.faq-item:first-of-type{border-top:0;padding-top:0}
+.faq-item h3{margin:0 0 6px}
+.faq-item p{margin:0}
+.related-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.related-card{padding:13px 14px;border:1px solid var(--line);background:var(--surface-2);border-radius:10px}
+.related-card a{font-weight:700;font-size:.95rem}
+.source-list{padding-left:1.3em;margin:8px 0;overflow-wrap:anywhere;font-size:.87rem}
+.article-date{font-size:.82rem!important;color:var(--ink-faint)!important;margin-top:12px!important}
+.clinic-note{margin:22px 0 10px}
+.inline-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.91rem;font-weight:700}
+.intent-list{display:grid;gap:10px}
+.intent-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px;align-items:start;border-bottom:1px solid var(--line);padding:12px 0}
+.intent-row:last-child{border-bottom:0}
+.intent-row strong{font-size:.96rem}
+.intent-links{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.93rem}
+.intent-links a{font-weight:700}
+.reference-inline{font-size:.86rem;color:var(--ink-soft)}
+.pro-detail-link{color:var(--accent-strong);text-underline-offset:3px}
+@media(max-width:760px){.related-list,.intent-row{grid-template-columns:1fr}.seo-section,.clinic-note{padding:18px 20px}.article-nav{gap:8px 13px}.intent-row{gap:7px}.mode-btn{padding:8px 16px}.detail-grid{gap:16px}.article-sections{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
