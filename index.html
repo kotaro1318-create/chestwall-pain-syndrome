@@ -92,13 +92,13 @@ h1.hero-title em{
   background:linear-gradient(transparent 62%, var(--surface-2) 62%);
 }
 .hero-lead{font-size:1.02rem;color:var(--ink-soft);margin:0;max-width:52ch;}
-.hero-fig{display:flex;justify-content:center;}
-.hero-fig svg{width:100%;max-width:280px;height:auto;}
-.label-dot text{font-size:11px;fill:var(--ink-soft);font-family:"Zen Kaku Gothic New",sans-serif;}
+.hero-fig{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;margin:0;}
+.hero-fig img{display:block;width:100%;max-width:500px;height:auto;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);background:var(--surface-2);}
+.hero-fig figcaption{font-size:.78rem;color:var(--ink-soft);margin:9px 0 0;}
 
 @media (max-width:760px){
   .hero-grid{grid-template-columns:1fr;gap:28px;}
-  .hero-fig{order:-1;max-width:220px;margin:0 auto;}
+  .hero-fig{order:-1;max-width:340px;margin:0 auto;}
   .hero{padding:44px 0 28px;}
 }
 
@@ -315,25 +315,9 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       <h1 class="hero-title">心臓の検査は「異常なし」。<br>それでも痛むのは、<em>胸の壁</em>のせいかもしれません。</h1>
       <p class="hero-lead">クリニックを受診する胸の痛みのうち、実はいちばん多い原因は心臓ではなく、骨・軟骨・筋肉・神経といった「胸の壁」そのものです。多くは命に関わらない良性の痛み。まずは正体を知ることから、不安をほどいていきましょう。</p>
     </div>
-    <div class="hero-fig">
-      <svg viewBox="0 0 260 320" role="img" aria-label="胸部のイラストと痛みが出やすい場所">
-        <path d="M130 18 C70 18 42 62 42 118 L42 230 C42 274 82 302 130 302 C178 302 218 274 218 230 L218 118 C218 62 190 18 130 18 Z"
-          fill="none" stroke="var(--ink-faint)" stroke-width="2"/>
-        <line x1="130" y1="40" x2="130" y2="200" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-        <path d="M84 70 Q130 92 176 70" fill="none" stroke="var(--line)" stroke-width="2"/>
-        <path d="M78 104 Q130 128 182 104" fill="none" stroke="var(--line)" stroke-width="2"/>
-        <path d="M74 140 Q130 166 186 140" fill="none" stroke="var(--line)" stroke-width="2"/>
-        <path d="M74 176 Q130 200 186 176" fill="none" stroke="var(--line)" stroke-width="2"/>
-        <circle cx="130" cy="60" r="6" fill="var(--accent-warm)"/>
-        <circle cx="93" cy="112" r="6" fill="var(--accent-warm)"/>
-        <circle cx="167" cy="150" r="6" fill="var(--accent-warm)"/>
-        <circle cx="130" cy="205" r="6" fill="var(--accent-warm)"/>
-        <g class="label-dot"><text x="140" y="64">胸骨</text></g>
-        <g class="label-dot"><text x="10" y="116">肋軟骨</text></g>
-        <g class="label-dot"><text x="177" y="154">肋間神経</text></g>
-        <g class="label-dot"><text x="140" y="220">剣状突起</text></g>
-      </svg>
-    </div>
+    <figure class="hero-fig">
+      <img src="images/hero/patient.webp" width="1200" height="900" alt="胸の痛む場所を医師に伝える患者さんと胸骨・肋軟骨のイメージ" fetchpriority="high" decoding="async">
+    </figure>
   </div>
 </div>
 
@@ -612,25 +596,10 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       <h1 class="hero-title">「心臓じゃない」で終わらせない。<br><em>胸壁症候群</em>を積極的に診断する。</h1>
       <p class="hero-lead">プライマリケア・救急外来を受診する胸痛の最頻原因は、循環器・呼吸器・消化器疾患ではなく胸壁そのものであることが知られています。除外診断だけで終わらせず、身体診察所見に基づいて積極的に診断名を提示するための鑑別リファレンスです。</p>
     </div>
-    <div class="hero-fig">
-      <svg viewBox="0 0 260 320" role="img" aria-label="胸部の解剖と診察ポイント">
-        <path d="M130 18 C70 18 42 62 42 118 L42 230 C42 274 82 302 130 302 C178 302 218 274 218 230 L218 118 C218 62 190 18 130 18 Z"
-          fill="none" stroke="var(--ink-faint)" stroke-width="2"/>
-        <line x1="130" y1="40" x2="130" y2="200" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-        <path d="M84 70 Q130 92 176 70" fill="none" stroke="var(--line)" stroke-width="2"/>
-        <path d="M78 104 Q130 128 182 104" fill="none" stroke="var(--line)" stroke-width="2"/>
-        <path d="M74 140 Q130 166 186 140" fill="none" stroke="var(--line)" stroke-width="2"/>
-        <path d="M74 176 Q130 200 186 176" fill="none" stroke="var(--line)" stroke-width="2"/>
-        <circle cx="130" cy="60" r="6" fill="var(--accent-warm)"/>
-        <circle cx="93" cy="112" r="6" fill="var(--accent-warm)"/>
-        <circle cx="167" cy="150" r="6" fill="var(--accent-warm)"/>
-        <circle cx="130" cy="205" r="6" fill="var(--accent-warm)"/>
-        <g class="label-dot"><text x="140" y="64">胸骨</text></g>
-        <g class="label-dot"><text x="10" y="116">肋軟骨接合部</text></g>
-        <g class="label-dot"><text x="177" y="154">肋間神経</text></g>
-        <g class="label-dot"><text x="140" y="220">剣状突起</text></g>
-      </svg>
-    </div>
+    <figure class="hero-fig">
+      <img src="images/hero/professional.webp" width="1200" height="900" alt="胸骨、肋骨、肋軟骨、肋間神経を色分けした3D解剖模型風の胸壁の模式図" decoding="async" loading="lazy">
+      <figcaption>胸壁の構造（模式図）</figcaption>
+    </figure>
   </div>
 </div>
 
