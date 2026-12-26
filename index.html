@@ -302,6 +302,42 @@ table.ref tbody tr:hover{background:var(--surface-2);}
   .manga-overview{margin-top:22px;}
 }
 
+
+/* Disease index and standalone pages */
+.type-quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.type-quick a,.back-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;background:var(--surface);border:1px solid var(--accent);border-radius:10px;color:var(--accent-strong);text-decoration:none;font-size:.9rem;font-weight:700;line-height:1.5}
+.type-quick a:hover,.back-link:hover{background:var(--surface-2)}
+.disease-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.disease-link{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:background .15s,border-color .15s}
+.disease-link:hover{background:var(--surface-2);border-color:var(--accent)}
+.disease-name{font-weight:700;font-size:1rem;min-width:0}
+.disease-symptom{display:block;font-weight:400;font-size:.87rem;color:var(--ink-soft);margin-top:3px}
+.disease-arrow{font-size:1.5rem;color:var(--accent);flex:none;line-height:1}
+#types,#ptypes{scroll-margin-top:24px}
+.detail-page{margin:0}
+.detail-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.detail-nav a{color:var(--accent-strong);text-decoration:none;font-weight:700}
+.detail-brand{font-size:1rem}
+.detail-nav .pro-link{font-size:.85rem}
+.detail-breadcrumb{display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;margin:24px 0;color:var(--ink-soft);font-size:.83rem}
+.detail-breadcrumb a{color:var(--accent-strong)}
+.detail-top{margin:20px 0 24px}
+.detail-top .eyebrow{margin-bottom:10px}
+.detail-top h1{font-size:clamp(1.6rem,4vw,2.35rem);line-height:1.45;margin:0 0 12px}
+.detail-lead{font-size:1.08rem;color:var(--ink-soft);margin:0}
+.detail-page .alert{margin:0 0 28px;padding:16px 20px}
+.detail-page .alert p{margin:0;color:var(--alert-ink)}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:28px;align-items:start}
+.detail-card{padding:25px 24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink-soft)}
+.detail-card h2{font-size:1.32rem;margin:0 0 12px}
+.detail-card p{margin:0 0 13px}
+.detail-card p:last-child{margin-bottom:0}
+.detail-card .tip{padding:13px 15px;margin-top:16px;background:var(--surface-2);color:var(--ink);border-radius:10px;font-size:.92rem}
+.detail-comic{max-width:440px;justify-self:center}
+.detail-comic img{display:block;width:100%;height:auto}
+.detail-bottom{margin:28px 0 12px}
+@media(max-width:760px){.disease-list,.detail-grid{grid-template-columns:1fr}.detail-nav{gap:8px}.detail-card{padding:20px}.type-quick a{padding:9px 12px}.detail-grid{gap:20px}.detail-top{margin-top:16px}}
+
 </style>
 </head>
 <body>
@@ -319,6 +355,7 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       <span class="eyebrow">胸痛・胸壁症候群ガイド</span>
       <h1 class="hero-title">心臓の検査は「異常なし」。<br>それでも痛むのは、<em>胸の壁</em>のせいかもしれません。</h1>
       <p class="hero-lead">クリニックを受診する胸の痛みのうち、実はいちばん多い原因は心臓ではなく、骨・軟骨・筋肉・神経といった「胸の壁」そのものです。多くは命に関わらない良性の痛み。まずは正体を知ることから、不安をほどいていきましょう。</p>
+      <nav class="type-quick" aria-label="疾患の分類"><a href="#types" data-category-link="bone">骨・軟骨<span aria-hidden="true">›</span></a><a href="#types" data-category-link="nerve">神経<span aria-hidden="true">›</span></a><a href="#types" data-category-link="muscle">筋肉<span aria-hidden="true">›</span></a><a href="#types" data-category-link="skin">皮膚・血管<span aria-hidden="true">›</span></a><a href="#types" data-category-link="abdomen">腹壁<span aria-hidden="true">›</span></a></nav>
     </div>
     <figure class="hero-fig">
       <img src="images/hero/pain-locations.webp" width="1536" height="1024" alt="代表的な痛みの部位を示す胸壁模式図：SAPHO症候群、肋軟骨炎、肋骨骨折、スリッピングリブ症候群、ティーチェ症候群、胸骨筋症候群、肋間神経痛、剣状突起痛" fetchpriority="high" decoding="async">
@@ -391,7 +428,7 @@ table.ref tbody tr:hover{background:var(--surface-2);}
     <div class="section-head">
       <span class="eyebrow">タイプ別に見てみる</span>
       <h2 class="section-title">その痛み、どこから来ていますか？</h2>
-      <p>気になるものをタップすると、詳しい説明が開きます。あてはまるものがあっても、自己判断だけで済ませず、続く場合や心配な場合は医療機関に相談してください。</p>
+      <p>分類を選んで気になる疾患をタップすると、詳しい説明と4コマ漫画が開きます。あてはまるものがあっても、自己判断だけで済ませず、続く場合や心配な場合は医療機関に相談してください。</p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="痛みの種類">
@@ -402,174 +439,31 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       <button class="tab-btn" data-tab="abdomen">おなか(腹壁)</button>
     </div>
 
-    <div class="tab-panel active manga-category" id="panel-bone">
-    <figure class="manga ">
-      <img src="images/manga/bone.webp?v=2" width="1024" height="1536" loading="lazy" decoding="async" alt="せきで起こる肋骨骨折：強いせきが続いた後の胸の横の痛みは、肋骨骨折のことがあります。せきも痛みも医療機関で相談しましょう。">
-    </figure>
-      <div class="cond-list">
-        <details class="cond">
-          <summary><span>胸の骨(胸骨)を押すと痛い<span class="sub">胸骨筋症候群・非外傷性骨折など</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body">
-            <p>胸の中央の骨(胸骨)は、すねよりも痛みを感じやすい場所。押すと痛いこと自体は、健康な人にもよく起こります。筋肉のこわばりが原因の「胸骨筋症候群」なら自然に軽快します。</p>
-            <div class="tip">目立った外傷がないのに痛みが続く場合は、背骨の骨折が関係していることもあります。長引くときは念のため受診を。</div>
-            <figure class="manga manga-in-detail">
-              <img src="images/manga/sternalis.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="胸骨筋症候群の4コマ漫画「胸の真ん中を押すと痛い」：胸骨の中央を押すと痛みが広がることがあります。心臓などの病気も評価し、痛みが続く場合は再診しましょう。">
-            </figure>
-          </div>
-        </details>
-        <details class="cond">
-          <summary><span>みぞおちの少し上が痛い<span class="sub">剣状突起痛</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>みぞおちの上にある小さな骨、剣状突起の痛みです。妊娠中や体重の変化、重い荷物を持つ仕事など、おなかに力がかかる状況で骨が前に出っ張り、痛むことがあります。</p>
-            <figure class="manga manga-in-detail">
-              <img src="images/manga/xiphodynia.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="剣状突起痛の4コマ漫画「みぞおちの上の一点が痛い」：胸骨の下端を押すといつもの痛みが再現されることがあります。心臓や胃などの病気も確認し、長引く場合は再診しましょう。">
-            </figure>
-          </div>
-        </details>
-        <details class="cond">
-          <summary><span>鎖骨のつけ根が痛い<span class="sub">胸鎖関節痛・SAPHO症候群</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body">
-            <p>鎖骨と胸骨の継ぎ目の関節痛です。多くは心配いりませんが、にきびのような皮膚の吹き出物や手のひら・足の裏の膿疱があわせて出ている場合は、全身性の疾患(SAPHO症候群)のサインのことがあります。</p>
-            <div class="tip">皮膚の変化に心当たりがあれば、そのことも医師に伝えてみてください。</div>
-            <figure class="manga manga-in-detail">
-              <img src="images/manga/sapho.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="SAPHO症候群：鎖骨のつけ根の痛みと手のひらの膿疱などの皮膚症状が手がかりになります。皮膚科やリウマチ科と連携して評価します。">
-            </figure>
-          </div>
-        </details>
-        <details class="cond">
-          <summary><span>胸骨のわきが痛む・腫れはない<span class="sub">肋軟骨炎</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body">
-            <p>胸骨と肋骨をつなぐ軟骨付近に痛みが生じます。押すと痛む場所が複数あることも多く、深呼吸や体の動きで痛みが強まることがあります。通常、目立つ腫れは伴いません。</p>
-            <div class="tip">胸の痛みは心臓などの病気も確認することが大切です。診断後は無理をせず、痛みが続くときは再診しましょう。</div>
-            <figure class="manga manga-in-detail">
-              <img src="images/manga/costochondritis.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="肋軟骨炎の4コマ漫画「深呼吸で胸が痛む」：胸骨のわきに圧痛があり、通常は腫れを伴いません。心臓などの病気も評価し、痛みが続く場合は再診します。">
-            </figure>
-          </div>
-        </details>
-        <details class="cond">
-          <summary><span>胸骨のわきに痛みと腫れがある<span class="sub">ティーチェ症候群</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body">
-            <p>肋軟骨炎に似ていますが、多くは上のほうの肋骨と胸骨のつなぎ目の一箇所に痛みと腫れを伴うのが特徴です。</p>
-            <div class="tip">ほかの病気との区別が必要です。腫れが長引く場合や大きくなる場合は、医療機関で再評価を受けましょう。</div>
-            <figure class="manga manga-in-detail">
-              <img src="images/manga/tietze.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="ティーチェ症候群の4コマ漫画「胸の痛みに、小さな腫れ」：胸骨のわきの痛みと局所的な腫れが手がかりです。ほかの病気も確認し、腫れが増大する場合は早めに再診しましょう。">
-            </figure>
-          </div>
-        </details>
-        <details class="cond">
-          <summary><span>せきやゴルフのあと肋骨が痛い<span class="sub">肋骨骨折</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>強いせき込みや、ゴルフのスイングのような繰り返し動作でも肋骨は折れることがあります。レントゲンには映りにくいため、超音波検査のほうが見つけやすいこともあります。</p></div>
-        </details>
-      </div>
-    </div>
-
-    <div class="tab-panel" id="panel-nerve">
-      <div class="cond-list">
-        <details class="cond">
-          <summary><span>原因不明のピリッとした痛み<span class="sub">肋間神経痛(要注意サイン)</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body">
-            <p>「肋間神経痛」は原因不明として片付けられがちですが、実際には帯状疱疹や背骨の炎症、肋骨のずれなど、背景にきっかけがあることがほとんどです。</p>
-            <div class="tip">軽くこすっただけで痛む、体の両側に同時に出る、といった場合は特に、原因を調べてもらうのがおすすめです。</div>
-            <figure class="manga manga-in-detail">
-              <img src="images/manga/intercostal-neuralgia.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="肋間神経痛の4コマ漫画「胸の横から背中へピリピリ」：肋骨に沿った帯状の痛みや皮膚の過敏が手がかりです。帯状疱疹や背骨などの原因も評価します。">
-            </figure>
-          </div>
-        </details>
-        <details class="cond">
-          <summary><span>皮膚に発疹が出てきた<span class="sub">帯状疱疹</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>痛みが発疹より数日先に出ることもあります。体の片側だけに帯状に出るのが特徴です。早めの受診で治療の選択肢が広がります。</p>
-            <figure class="manga manga-in-detail">
-              <img src="images/manga/herpes-zoster.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="帯状疱疹の4コマ漫画「発疹が治っても痛みが残る？」：片側の帯状の発疹や痛みで早めに受診し、抗ウイルス薬による治療を受けます。発疹が治っても痛みが長引く場合は再診しましょう。">
-            </figure>
-          </div>
-        </details>
-        <details class="cond">
-          <summary><span>前かがみで痛み、反ると楽になる<span class="sub">スリッピングリブ症候群</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>下のほうの肋骨が上の肋骨の下にすべり込み、神経を刺激することで起こります。姿勢によって痛みが変わるのが手がかりです。骨折による背骨の変形をきっかけに、高齢の方にも増えています。</p>
-            <figure class="manga manga-in-detail">
-              <img src="images/manga/slipping-rib.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="スリッピングリブ症候群の4コマ漫画「かがむと肋骨の下がズキッ」：下位肋骨の動きによる痛みを診察し、必要に応じて動的超音波検査で評価します。">
-            </figure>
-          </div>
-        </details>
-        <details class="cond">
-          <summary><span>首の痛みと胸の痛みが同時に<span class="sub">頸椎症性神経根症(セルビカルアンジャイナ)</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>心臓の検査では異常が出ないのに、狭心症のような胸の痛みが続くことがあります。首の骨(頸椎)で神経が圧迫され、胸を動かす筋肉に鈍い痛みとして伝わっている可能性があります。肩の痛みを伴うことも多いです。</p>
-            <figure class="manga manga-in-detail">
-              <img src="images/manga/cervical-radiculopathy.webp" width="1024" height="1536" loading="lazy" decoding="async" alt="頸椎症性神経根症の4コマ漫画「首を動かすと胸まで痛い」：首の動きと胸の痛み、肩や腕のしびれが手がかりです。心臓などの疾患も評価し、必要に応じて整形外科で診察を受けます。">
-            </figure>
-          </div>
-        </details>
-        <details class="cond">
-          <summary><span>おなかや胸の一点だけ、指で押すとズキッ<span class="sub">ACNES(前皮神経捕捉症候群)とその仲間</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>指1本で押せるくらい狭い範囲に、はっきりとした痛みの点があるのが特徴。おなかの筋肉に力を入れると、かえって痛みが強くなります。検査では異常が出にくく見逃されやすいので、この特徴を知っておくと診察がスムーズです。</p></div>
-        </details>
-      </div>
-    </div>
-
-    <div class="tab-panel manga-category" id="panel-muscle">
-    <figure class="manga ">
-      <img src="images/manga/muscle.webp?v=2" width="1024" height="1536" loading="lazy" decoding="async" alt="胸の筋肉痛：荷物運びなどで胸の筋肉を普段以上に使うと、翌日に腕を動かした際に筋肉痛が起こることがあります。無理をせず痛みが続くときは再診を。">
-    </figure>
-      <div class="cond-list">
-        <details class="cond">
-          <summary><span>運動した後に胸まわりがこわばる<span class="sub">大胸筋・小胸筋の筋肉痛</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>久しぶりに体を動かしたときの、ごく普通の筋肉痛です。両手を合わせると響く場合は大胸筋、腰に手を当てて押すと響く場合は小胸筋が使われすぎているサインです。</p></div>
-        </details>
-        <details class="cond">
-          <summary><span>一瞬つかまれたように痛み、すぐ消える<span class="sub">プレコーディアルキャッチ症候群</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>30秒〜数分ほどで自然に消える、左胸の鋭い痛みです。特に成長期のお子さんによく見られる、良性の痛みです。肋骨の間の筋肉がつるような現象と考えられています。</p></div>
-        </details>
-        <details class="cond">
-          <summary><span>発熱と、波のような胸の痛み<span class="sub">流行性胸痛症(デビルズグリップ)</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>ウイルス感染によって、胸やおなかの筋肉がけいれんするように痛む病気です。深呼吸で強まりますが、せきでは強まりません。夏場のお子さんに多いものの、大人にもうつることがあります。自然に治ります。</p></div>
-        </details>
-        <details class="cond">
-          <summary><span>持病の治療薬の影響で<span class="sub">筋緊張による痛み</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>パーキンソン病などの治療中は、薬の効き目の波によって筋肉が緊張し続け、胸やおなかの痛みとして出ることがあります。主治医と薬の調整を相談することで和らぐことがあります。</p></div>
-        </details>
-      </div>
-    </div>
-
-    <div class="tab-panel manga-category" id="panel-skin">
-    <figure class="manga ">
-      <img src="images/manga/skin.webp?v=2" width="1024" height="1536" loading="lazy" decoding="async" alt="モンドール病：胸の横にひものような索状物が触れる場合、皮膚のすぐ下の血管の炎症が原因のことがあります。乳房の病気も確認します。">
-    </figure>
-      <div class="cond-list">
-        <details class="cond">
-          <summary><span>軽くつまむと、ひものような芯を感じる<span class="sub">モンドール病</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body">
-            <p>皮膚のすぐ下の血管に起こる炎症です。強く押しても痛くないのに、軽くさすると索状のものが触れるのが特徴。良性で、女性にやや多く見られます。</p>
-            <div class="tip">まれに乳がんが関わっていることがあるため、念のため一度は診察を受けておくと安心です。</div>
-          </div>
-        </details>
-      </div>
-    </div>
-
-    <div class="tab-panel manga-category" id="panel-abdomen">
-    <figure class="manga ">
-      <img src="images/manga/abdomen.webp?v=2" width="1024" height="1536" loading="lazy" decoding="async" alt="腹壁の神経痛（ACNES）：おなかの特定の一点が痛み、腹筋を緊張させると痛みが強まる場合は腹壁痛の可能性があります。内臓の病気も確認します。">
-    </figure>
-      <div class="cond-list">
-        <details class="cond">
-          <summary><span>下腹部が痛いのに、実は背骨が原因<span class="sub">脊椎の圧迫骨折</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body">
-            <p>特に高齢の方で、下腹部の痛みとして現れることが多い骨折です。背中の痛みを自覚するのは半分程度しかいないため、見逃されがちです。</p>
-            <div class="tip">「体を動かすと痛みが強くなる」という点が、大事な手がかりになります。</div>
-          </div>
-        </details>
-        <details class="cond">
-          <summary><span>発疹の後、おなかがふくらんできた<span class="sub">帯状疱疹後の疑似ヘルニア</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>帯状疱疹の後、おなかの筋肉の力が一時的に緩み、立ったときだけおなかがふくらんで見えることがあります。数か月かけて自然に戻っていきます。</p></div>
-        </details>
-        <details class="cond">
-          <summary><span>一点だけ押すと激痛、力を入れるともっと痛い<span class="sub">ACNES・ラクネス・ポクネス</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>おなかの神経が筋肉を貫く場所で締めつけられて起こる痛みです。下腹部の右側に多く、虫垂炎と間違われることもあります。検査ではわからないタイプの痛みなので、身体診察がとても大切です。</p></div>
-        </details>
-        <details class="cond">
-          <summary><span>急に硬いしこりが<span class="sub">腹直筋鞘血腫</span></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></summary>
-          <div class="body"><p>血液をさらさらにする薬を使っている方や、激しいせきの後に、おなかの筋肉の中で出血が起こることがあります。正中線を越えず、力を入れても触れ続けられるのが特徴です。</p></div>
-        </details>
-      </div>
-    </div>
+    <div class="tab-panel active" id="panel-bone"><div class="disease-list"><a class="disease-link" href="/diseases/sternalis/"><span class="disease-name">胸骨筋症候群・非外傷性骨折など<span class="disease-symptom">胸の骨(胸骨)を押すと痛い</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/xiphodynia/"><span class="disease-name">剣状突起痛<span class="disease-symptom">みぞおちの少し上が痛い</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/sapho/"><span class="disease-name">胸鎖関節痛・SAPHO症候群<span class="disease-symptom">鎖骨のつけ根が痛い</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/costochondritis/"><span class="disease-name">肋軟骨炎<span class="disease-symptom">胸骨のわきが痛む・腫れはない</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/tietze/"><span class="disease-name">ティーチェ症候群<span class="disease-symptom">胸骨のわきに痛みと腫れがある</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/rib-fracture/"><span class="disease-name">肋骨骨折<span class="disease-symptom">せきやゴルフのあと肋骨が痛い</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+</div></div>
+    <div class="tab-panel" id="panel-nerve"><div class="disease-list"><a class="disease-link" href="/diseases/intercostal-neuralgia/"><span class="disease-name">肋間神経痛(要注意サイン)<span class="disease-symptom">原因不明のピリッとした痛み</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/herpes-zoster/"><span class="disease-name">帯状疱疹<span class="disease-symptom">皮膚に発疹が出てきた</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/slipping-rib/"><span class="disease-name">スリッピングリブ症候群<span class="disease-symptom">前かがみで痛み、反ると楽になる</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/cervical-radiculopathy/"><span class="disease-name">頸椎症性神経根症(セルビカルアンジャイナ)<span class="disease-symptom">首の痛みと胸の痛みが同時に</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/acnes/"><span class="disease-name">ACNES(前皮神経捕捉症候群)とその仲間<span class="disease-symptom">おなかや胸の一点だけ、指で押すとズキッ</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+</div></div>
+    <div class="tab-panel" id="panel-muscle"><div class="disease-list"><a class="disease-link" href="/diseases/pectoral-muscle/"><span class="disease-name">大胸筋・小胸筋の筋肉痛<span class="disease-symptom">運動した後に胸まわりがこわばる</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/precordial-catch/"><span class="disease-name">プレコーディアルキャッチ症候群<span class="disease-symptom">一瞬つかまれたように痛み、すぐ消える</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/bornholm/"><span class="disease-name">流行性胸痛症(デビルズグリップ)<span class="disease-symptom">発熱と、波のような胸の痛み</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/parkinson-muscle/"><span class="disease-name">筋緊張による痛み<span class="disease-symptom">持病の治療薬の影響で</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+</div></div>
+    <div class="tab-panel" id="panel-skin"><div class="disease-list"><a class="disease-link" href="/diseases/mondor/"><span class="disease-name">モンドール病<span class="disease-symptom">軽くつまむと、ひものような芯を感じる</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+</div></div>
+    <div class="tab-panel" id="panel-abdomen"><div class="disease-list"><a class="disease-link" href="/diseases/vertebral-fracture/"><span class="disease-name">脊椎の圧迫骨折<span class="disease-symptom">下腹部が痛いのに、実は背骨が原因</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/zoster-pseudohernia/"><span class="disease-name">帯状疱疹後の疑似ヘルニア<span class="disease-symptom">発疹の後、おなかがふくらんできた</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/acnes/"><span class="disease-name">ACNES（前皮神経捕捉症候群）とその仲間<span class="disease-symptom">一点だけ押すと激痛、力を入れるともっと痛い</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+<a class="disease-link" href="/diseases/rectus-hematoma/"><span class="disease-name">腹直筋鞘血腫<span class="disease-symptom">急に硬いしこりが</span></span><span class="disease-arrow" aria-hidden="true">›</span></a>
+</div></div>
   </section>
 </div>
 
@@ -619,6 +513,7 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       <span class="eyebrow">胸壁・腹壁症候群 臨床リファレンス</span>
       <h1 class="hero-title">「心臓じゃない」で終わらせない。<br><em>胸壁症候群</em>を積極的に診断する。</h1>
       <p class="hero-lead">プライマリケア・救急外来を受診する胸痛の最頻原因は、循環器・呼吸器・消化器疾患ではなく胸壁そのものであることが知られています。除外診断だけで終わらせず、身体診察所見に基づいて積極的に診断名を提示するための鑑別リファレンスです。</p>
+      <nav class="type-quick" aria-label="診療リファレンス"><a href="#ptypes">鑑別診断一覧<span aria-hidden="true">›</span></a><a href="/?mode=patient#types">疾患別の解説・漫画<span aria-hidden="true">›</span></a></nav>
     </div>
     <figure class="hero-fig">
       <img src="images/hero/pain-locations.webp" width="1536" height="1024" alt="代表的な痛みの部位を示す胸壁模式図：SAPHO症候群、肋軟骨炎、肋骨骨折、スリッピングリブ症候群、ティーチェ症候群、胸骨筋症候群、肋間神経痛、剣状突起痛" decoding="async" loading="lazy">
@@ -784,10 +679,17 @@ function setMode(mode){
 document.querySelectorAll('.mode-btn').forEach(function(btn){
   btn.addEventListener('click', function(){ setMode(btn.dataset.mode); window.scrollTo(0,0); });
 });
-try{
-  var saved = localStorage.getItem('chestwall-mode');
-  if(saved === 'pro') setMode('pro');
-}catch(e){}
+const params = new URLSearchParams(location.search);
+const requestedMode = params.get('mode');
+if(requestedMode === 'patient' || requestedMode === 'pro') setMode(requestedMode);
+else try{ if(localStorage.getItem('chestwall-mode') === 'pro') setMode('pro'); }catch(e){}
+function selectCategory(category){
+  Array.from(document.querySelectorAll('#types .tab-btn')).find(function(b){return b.dataset.tab===category;})?.click();
+}
+document.querySelectorAll('[data-category-link]').forEach(function(a){
+  a.addEventListener('click',function(){selectCategory(a.dataset.categoryLink);});
+});
+if(params.has('category'))selectCategory(params.get('category'));
 </script>
 </body>
 </html>
