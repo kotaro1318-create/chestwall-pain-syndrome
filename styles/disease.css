@@ -609,3 +609,126 @@ footer{margin-top:38px}
 :root[data-theme="dark"] .pain-figure :is(.pain-map-title,figcaption,.pain-view-label){color:#d5eee4}
 :root[data-theme="dark"] .pain-map-note{color:#bad6cb}
 @media(max-width:760px){.pain-figure{padding:12px;margin-block:19px}.pain-map-grid{max-width:340px}.pain-map-grid-double{max-width:none;gap:6px}.pain-view-label{font-size:.75rem}.pain-map-location{font-size:.86rem}}
+
+/* Phone-first reading flow, accessible image enlargement and compact navigation. */
+:is(#view-patient,#view-pro) .hero-grid{
+  grid-template-areas:"copy image" "actions image";
+  grid-template-rows:auto auto;row-gap:18px;
+}
+.hero-copy{grid-area:copy;align-self:end;min-width:0}
+.hero-fig{grid-area:image;align-self:center}
+.hero-actions{grid-area:actions;align-self:start;margin-top:0;min-width:0}
+.mobile-safety-link{display:none}
+.zoom-image,.zoom-image-frame{display:block;min-width:0;width:100%}
+.zoom-image{color:var(--accent-strong);text-decoration:none;text-align:center}
+.zoom-image-frame img{margin-inline:auto}
+.zoom-hint{display:none}
+.article-nav .article-nav-feature{background:var(--mint-wash);border-color:var(--accent)}
+#chest-alert,#pain-location,#comic{scroll-margin-top:12px}
+@media(max-width:760px){
+  html{scroll-padding-top:70px}
+  body{line-height:1.76;-webkit-text-size-adjust:100%}
+  .wrap{padding-inline:12px}
+  .mode-switch{padding:8px 12px;gap:8px}
+  .mode-btn{flex:1;max-width:220px;min-height:44px;padding:7px 10px;font-size:.91rem;line-height:1.4;text-align:center}
+  .hero.wrap{margin:10px 10px 14px;padding:17px 14px 19px;border-radius:18px}
+  :is(#view-patient,#view-pro) .hero-grid{
+    grid-template-areas:"copy" "image" "actions";
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:14px;
+  }
+  .hero-copy{align-self:start}
+  .hero-copy .eyebrow{margin-bottom:8px;font-size:.74rem;letter-spacing:.06em}
+  :is(#view-patient,#view-pro) h1.hero-title{font-size:clamp(1.56rem,6.2vw,2.02rem);line-height:1.4;margin:0 0 10px;letter-spacing:-.035em}
+  .hero-title-tail{white-space:normal;display:inline}
+  .hero-lead{font-size:1rem;line-height:1.66;max-width:none}
+  .mobile-safety-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;font-size:.91rem;font-weight:700;color:var(--alert-ink);text-underline-offset:4px;margin-top:2px}
+  .mobile-safety-link span{background:var(--alert-bg);border:1px solid var(--alert-border);border-radius:50%;display:grid;place-items:center;width:23px;height:23px;line-height:1;flex:none}
+  :is(#view-patient,#view-pro) .hero-fig{max-width:520px;order:0}
+  .hero-fig img{border-radius:14px}
+  .zoom-hint{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:5px 13px;margin-top:4px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--accent-strong);font-size:.875rem;font-weight:700;line-height:1.4}
+  .hero-fig .zoom-hint{margin-top:4px}
+  .hero-actions{gap:7px}
+  .type-quick a{min-height:52px;font-size:.96rem;line-height:1.4;padding:6px 8px;gap:6px}
+  .type-quick a .visual-art{width:32px}
+  .type-quick .quick-label{min-width:0}
+  #view-patient .hero-actions a:last-child{grid-column:1/-1}
+  #view-patient .hero-actions a:last-child .quick-label{flex:initial}
+  .section-head{margin-bottom:16px}
+  section{padding-block:18px}
+  h2.section-title{font-size:1.46rem;line-height:1.5}
+  .section-head p,.fact-card p,.caution p,.step p,.pearl p,.seo-section p,.clinic-note p,.detail-card,.cond .body{font-size:1rem;line-height:1.76}
+  .fact-card,.empathy,.alert,.caution,.pearl{padding:16px}
+  .alert{margin:15px 0 24px}
+  .alert h2{font-size:1.05rem}
+  #types,#ptypes{padding:15px 10px;margin-block:20px}
+  .tabs,#ptypes .tabs{gap:7px;margin:17px 0}
+  .tab-btn{font-size:.91rem;min-height:80px;gap:5px;padding:8px 3px;line-height:1.4}
+  .tab-btn .visual-art{width:45px}
+  .disease-list{gap:9px}
+  .disease-link{min-height:72px;padding:12px 13px;gap:8px}
+  .disease-name{font-size:1.03rem;overflow-wrap:anywhere}
+  .disease-symptom{font-size:.93rem;line-height:1.55}
+  .disease-arrow{width:26px;height:26px}
+  .manga,.detail-comic,.empathy-layout .manga-overview,.pro-overview .manga-overview{width:100%;max-width:500px;margin-inline:auto}
+  .manga img{border-radius:10px}
+  .step{grid-template-columns:72px minmax(0,1fr);padding:12px;gap:11px;align-items:start}
+  .step-visual{width:72px}
+  .step h3{font-size:1.08rem}
+  .step p{font-size:.98rem}
+  .detail-nav{padding-block:6px;gap:10px;min-height:55px}
+  .detail-nav a{display:inline-flex;align-items:center;min-height:44px;line-height:1.5}
+  .detail-nav .pro-link{font-size:.875rem;text-align:right}
+  .detail-breadcrumb{margin:8px 0;gap:3px 8px;font-size:.83rem;line-height:1.4}
+  .detail-breadcrumb a{display:inline-flex;align-items:center;min-height:40px}
+  .detail-top.art-banner{grid-template-columns:minmax(0,1fr);padding:16px 15px;margin:6px 0 14px;gap:4px;position:relative}
+  .detail-top .banner-art{display:none}
+  .detail-top h1{font-size:clamp(1.42rem,5.7vw,1.9rem);line-height:1.45;overflow-wrap:anywhere;margin-bottom:8px}
+  .detail-lead{font-size:1rem;line-height:1.6}
+  .detail-page .alert{padding:14px 15px;margin-bottom:16px}
+  .article-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 15px}
+  .article-nav a{display:flex;justify-content:center;min-height:46px;padding:7px 4px;font-size:.91rem;line-height:1.4;text-align:center}
+  .article-nav a:last-child:nth-child(odd){grid-column:1/-1}
+  .detail-grid{gap:20px}
+  .detail-card,.seo-section,.clinic-note{padding:15px 14px;border-radius:16px;min-width:0}
+  .detail-card h2,.seo-section h2,.clinic-note h2{font-size:1.28rem;line-height:1.5}
+  .detail-card .article-hint{font-size:.93rem}
+  .pain-figure{padding:9px;margin:16px -4px;border-radius:15px}
+  .pain-map-grid{max-width:420px;gap:12px}
+  .pain-map-grid-double{grid-template-columns:1fr;max-width:420px}
+  .pain-map-stage{border-radius:11px}
+  .pain-map-title{font-size:1.04rem!important}
+  .pain-view-label,.pain-map-note{font-size:.83rem}
+  .pain-map-location{font-size:.94rem}
+  .detail-comic figcaption{font-size:.875rem}
+  .callout-art,.clinic-note .callout-art,.pro-overview .callout-art{width:70px;margin:0 0 6px 9px;border-radius:10px}
+  .has-art .section-copy p,.has-art .clinic-copy p,.pearl.has-art p,.caution.has-art p{clear:both}
+  .illustrated-heading .visual-art{width:58px}
+  .inline-links{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .inline-links a,.back-link,.related-card a,.intent-links a{min-height:44px;align-items:center}
+  .inline-links a,.related-card a,.intent-links a{display:flex;line-height:1.5;overflow-wrap:anywhere}
+  .related-card{padding:0 12px}
+  .source-list{font-size:.9rem}
+  footer{margin-top:25px;padding:20px 0 28px}
+  footer p,.article-date{font-size:.85rem!important;line-height:1.6}
+  /* Preserve actual table headings and cells; present each diagnosis as a readable card. */
+  .table-wrap{overflow:visible;background:none;border:0;border-radius:0}
+  table.ref{display:block;min-width:0;width:100%;font-size:1rem;line-height:1.65}
+  table.ref thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  table.ref tbody{display:grid;width:100%;gap:12px}
+  table.ref tbody tr{display:block;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden}
+  table.ref tbody td{display:block;width:100%;padding:10px 12px;border-bottom:1px solid var(--line);white-space:normal;overflow-wrap:anywhere}
+  table.ref tbody tr:last-child td{border-bottom:1px solid var(--line)}
+  table.ref tbody td:last-child{border-bottom:0!important}
+  table.ref td.name{font-size:1.08rem;color:var(--ink);white-space:normal;background:var(--mint-wash);font-weight:700}
+  table.ref td:not(.name)::before{content:attr(data-label);display:block;color:var(--accent-strong);font-weight:700;font-size:.89rem;line-height:1.5;margin-bottom:4px}
+  table.ref td.name a{display:inline-flex;align-items:center;min-height:44px;line-height:1.4}
+}
+@media(max-width:360px){
+  .hero.wrap{margin-inline:8px;padding-inline:12px}
+  .mode-btn{font-size:.83rem}
+  .type-quick a{font-size:.87rem;padding-inline:6px}
+  .type-quick a .visual-art{width:28px}
+  .tabs,#ptypes .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab-btn{min-height:76px}
+  .article-nav a{font-size:.87rem}
+}
