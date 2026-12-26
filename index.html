@@ -94,11 +94,11 @@ h1.hero-title em{
 .hero-lead{font-size:1.02rem;color:var(--ink-soft);margin:0;max-width:52ch;}
 .hero-fig{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0;margin:0;}
 .hero-fig img{display:block;width:100%;max-width:500px;height:auto;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);background:var(--surface-2);}
-#view-pro .hero-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px;}
-#view-pro .hero-fig img{max-width:560px;}
+:is(#view-patient,#view-pro) .hero-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:32px;}
+:is(#view-patient,#view-pro) .hero-fig img{max-width:560px;}
 @media (max-width:760px){
-  #view-pro .hero-grid{grid-template-columns:1fr;gap:24px;}
-  #view-pro .hero-fig{max-width:540px;}
+  :is(#view-patient,#view-pro) .hero-grid{grid-template-columns:1fr;gap:24px;}
+  :is(#view-patient,#view-pro) .hero-fig{max-width:540px;}
 }
 
 @media (max-width:760px){
@@ -321,7 +321,7 @@ table.ref tbody tr:hover{background:var(--surface-2);}
       <p class="hero-lead">クリニックを受診する胸の痛みのうち、実はいちばん多い原因は心臓ではなく、骨・軟骨・筋肉・神経といった「胸の壁」そのものです。多くは命に関わらない良性の痛み。まずは正体を知ることから、不安をほどいていきましょう。</p>
     </div>
     <figure class="hero-fig">
-      <img src="images/hero/patient.webp" width="1200" height="900" alt="胸の痛む場所を医師に伝える患者さんと胸骨・肋軟骨のイメージ" fetchpriority="high" decoding="async">
+      <img src="images/hero/pain-locations.webp" width="1536" height="1024" alt="代表的な痛みの部位を示す胸壁模式図：SAPHO症候群、肋軟骨炎、肋骨骨折、スリッピングリブ症候群、ティーチェ症候群、胸骨筋症候群、肋間神経痛、剣状突起痛" fetchpriority="high" decoding="async">
     </figure>
   </div>
 </div>
