@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "chestwall-pain-syndrome\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://haseclichest.com/:path*",
+      "statusCode": 301
+    }
+  ]
+}
