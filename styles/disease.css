@@ -891,27 +891,63 @@ footer{margin-top:38px}
   display:flex;
   justify-content:center;
   background:var(--surface);
-  padding:10px 14px 0;
+  padding:10px 0 0;
 }
-.chest-home-bar a {
+.chest-home-bar a,.menu-main a[href="https://haseclichest.com/"] {
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:10px;
-  width:min(100%, 380px);
-  min-height:46px;
+  gap:22px;
+  width:min(96%,1140px);
+  min-height:98px;
   box-sizing:border-box;
-  padding:9px 12px;
-  border-radius:14px;
-  color:#fff;
-  background:linear-gradient(110deg,#076e64,#084761);
-  box-shadow:0 3px 9px #073f5224;
+  padding:16px 22px;
+  border-radius:22px;
+  color:white;
+  background:linear-gradient(115deg,#007769,#064461);
+  box-shadow:0 6px 16px #123e4726;
   text-decoration:none;
-  font-size:16px;
-  font-weight:700;
-  line-height:1.5;
+  font-size:clamp(22px,4vw,32px);
+  font-weight:800;
+  line-height:1.35;
 }
-.chest-home-bar a:hover { background:#084761; color:white; }
-.chest-home-bar a:focus-visible { outline:3px solid #df8a50; outline-offset:3px; }
-.chest-home-bar svg,.menu-main svg { flex:none; }
-@media print { .chest-home-bar { display:none; } }
+.chest-home-bar a::before,.menu-main a[href="https://haseclichest.com/"]::before {
+  content:"←";
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:1.65em;
+  height:1.65em;
+  background:#ffdb79;
+  color:#054857;
+  border-radius:50%;
+}
+.chest-home-bar svg {
+  order:1;
+  flex:none;
+  color:#075561;
+  background:#fff9ed;
+  border-radius:50%;
+  width:62px;
+  height:62px;
+  box-sizing:border-box;
+  padding:13px;
+}
+.menu-main a[href="https://haseclichest.com/"] {
+  width:100%;
+  min-height:56px;
+  font-size:clamp(15px,4vw,18px);
+  padding:10px 6px;
+  border-radius:14px;
+  gap:6px;
+}
+.menu-main a[href="https://haseclichest.com/"] svg {display:none}
+.chest-home-bar a:hover,.menu-main a[href="https://haseclichest.com/"]:hover {background:#084761;color:white}
+.chest-home-bar a:focus-visible {outline:3px solid #df8a50;outline-offset:3px}
+@media(max-width:530px){
+  .chest-home-bar {padding-top:8px}
+  .chest-home-bar a {min-height:78px;padding:14px 6px;gap:8px;font-size:clamp(18px,5.5vw,23px);border-radius:16px}
+  .chest-home-bar svg {width:10vw;height:10vw;padding:7px}
+}
+@media(max-width:380px){.chest-home-bar svg {display:none}}
+@media print { .chest-home-bar {display:none} }
