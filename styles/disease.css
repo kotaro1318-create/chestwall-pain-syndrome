@@ -885,3 +885,33 @@ footer{margin-top:38px}
 
 .related-section .compare-related-link{background:var(--mint-wash);border-color:var(--accent);color:var(--accent-strong)}
 .related-section .compare-related-link:hover{background:var(--surface)}
+
+/* Return to the chest-pain homepage from the chest-wall guide. */
+.chest-home-bar {
+  display:flex;
+  justify-content:center;
+  background:var(--surface);
+  padding:10px 14px 0;
+}
+.chest-home-bar a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  width:min(100%, 380px);
+  min-height:46px;
+  box-sizing:border-box;
+  padding:9px 12px;
+  border-radius:14px;
+  color:#fff;
+  background:linear-gradient(110deg,#076e64,#084761);
+  box-shadow:0 3px 9px #073f5224;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.5;
+}
+.chest-home-bar a:hover { background:#084761; color:white; }
+.chest-home-bar a:focus-visible { outline:3px solid #df8a50; outline-offset:3px; }
+.chest-home-bar svg,.menu-main svg { flex:none; }
+@media print { .chest-home-bar { display:none; } }
