@@ -12,5 +12,241 @@
       "destination": "https://haseclichest.com/:path*",
       "statusCode": 301
     }
+  ],
+  "headers": [
+    {
+      "source": "/chest-pain/about",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/about>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/blog",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/blog>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/clinic",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/clinic>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/diseases",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/diseases>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/diseases/angina",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/diseases/angina>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/diseases/aortic-dissection",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/diseases/aortic-dissection>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/diseases/chest-wall",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/diseases/chest-wall>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/diseases/mi",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/diseases/mi>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/diseases/pneumothorax",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/diseases/pneumothorax>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/diseases/pulmonary-embolism",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/diseases/pulmonary-embolism>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/guide/ecg",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/guide/ecg>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/guide/medicine",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/guide/medicine>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/guide/movement",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/guide/movement>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/guide/night",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/guide/night>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/guide/trip",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/guide/trip>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/guide/walk",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/guide/walk>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/manga",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/manga>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/prevention",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/prevention>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/symptoms",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/symptoms>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/symptoms/back",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/symptoms/back>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/symptoms/breath",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/symptoms/breath>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/symptoms/chest",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/symptoms/chest>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/symptoms/jaw",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/symptoms/jaw>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/symptoms/shoulder-arm",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/symptoms/shoulder-arm>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/symptoms/stomach",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/symptoms/stomach>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/chest-pain/tests",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://haseclichest.com/chest-pain/tests>; rel=\"canonical\""
+        }
+      ]
+    }
   ]
 }
