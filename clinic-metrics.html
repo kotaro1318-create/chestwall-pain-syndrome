@@ -1,0 +1,28 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>診療案内</title>
+<script>
+(()=>{
+const id='G-FSCVCRQ4JV';
+if(parent===window||parent.parent!==parent)return;
+try{if(parent.location.origin!==location.origin)return}catch{return}
+window.dataLayer=[];
+function gtag(){dataLayer.push(arguments)}
+let init=false;
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.origin!==location.origin||!e.data)return;
+ const {event,section,ref}=e.data;
+ if(!['page_view','booking_click','phone_click','email_click'].includes(event)||!/^0[1-7]$/.test(section))return;
+ const safeRef=['chatgpt.com','chat.openai.com','gemini.google.com','perplexity.ai','claude.ai','copilot.microsoft.com','google.com','google.co.jp','bing.com','yahoo.co.jp'].includes(ref)?'https://'+ref+'/':'';
+ const safe={page_location:location.origin+'/area/'+section,page_title:'診療案内 '+section,page_referrer:safeRef};
+ if(!init){
+ init=true;
+ gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+ gtag('set',{...safe,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+ gtag('js',new Date());
+ gtag('config',id,{...safe,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:15552000});
+ const script=document.createElement('script');script.async=true;script.referrerPolicy='no-referrer';script.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(script);
+ }
+ gtag('event',event,{...safe,send_to:id});
+});
+parent.postMessage('clinic-ready',location.origin);
+})();
+</script></html>
